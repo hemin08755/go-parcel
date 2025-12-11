@@ -19,8 +19,8 @@ export default function WhyChoose() {
   return (
   <Container
     sx={{
-      width: {xs:"auto",md:"1280px"},
-      height: {xs:"auto",md:"840px"},
+      width: {xs:"auto",lg:"auto"},
+      height: {xs:"auto",lg:"840px"},
       pt: {xs:"50px",md:"100px"},
       pb: {xs:"50px", md:"100px"},
       gap: "60px",
@@ -30,7 +30,7 @@ export default function WhyChoose() {
     <Box>
       <Typography
         sx={{
-          fontFamily: "Be Vietnam Pro, sans-serif",
+          font: "Be Vietnam Pro, sans-serif",
           fontWeight: 700,
           fontStyle: "normal",
           fontSize: {xs:"20px",md:"38px"},
@@ -44,7 +44,7 @@ export default function WhyChoose() {
     </Box>
 
     <Box sx={{ pt: {xs:"30px",md:"60px"} }}>
-      <Container sx={{ height: {xs:"auto",md:"566px"}, width: {xs:"auto",md:"1280px"} }}>
+      <Container sx={{ height: {xs:"auto",md:"566px"}, width: {xs:"auto",lg:"1280px",md:'auto'} }}>
         
         <Box
           sx={{
@@ -61,10 +61,10 @@ export default function WhyChoose() {
           <Grid item xs={12} md={6}>
           <Card
             sx={{
-              width: {xs:"250px",md:"500px"},
-              height: {xs:"150px",md:"200px"},
+              width: {xs:"250px",lg:"500px",md:"400px"},
+              height: {xs:"160px",lg:"200px",md:'220px'},
               borderRadius: "10px",
-              padding: {xs:"10px",md:"32px"},
+              padding: {xs:"10px",lg:"32px"},
               gap: "20px",
               bgcolor: "#E7F1EF",
             }}
@@ -78,7 +78,7 @@ export default function WhyChoose() {
               />
               <Typography
                 sx={{
-                  fontFamily: "Be Vietnam Pro",
+                  font: "Be Vietnam Pro",
                   fontWeight: 600,
                   fontSize: {xs:"15px",md:"20px"},
                   marginBottom: "10px",
@@ -89,10 +89,10 @@ export default function WhyChoose() {
                 On-Time, Every Time
               </Typography>
             </Box>
-            <Box>
+            <Box sx={{pt:"10px"}}>
               <Typography
                 sx={{
-                  fontFamily: "Be Vietnam Pro",
+                  font: "Be Vietnam Pro",
                   fontWeight: 400,
                   fontStyle: "normal",
                   fontSize: {xs:"10px",md:"16px"},
@@ -112,10 +112,10 @@ export default function WhyChoose() {
           <Grid item xs={12} md={6}>
           <Card
             sx={{
-              width: {xs:"250px",md:"500px"},
-              height: {xs:"150px",md:"200px"},
+              width: {xs:"250px",lg:"500px",md:"400px"},
+              height: {xs:"160px",lg:"200px",md:'220px'},
               borderRadius: "10px",
-              padding: {xs:"10px",md:"32px"},
+              padding: {xs:"10px",lg:"32px"},
               gap: "20px",
               bgcolor: "#E7F1EF",
             }}
@@ -129,10 +129,10 @@ export default function WhyChoose() {
               />
               <Typography
                 sx={{
-                  fontFamily: "Be Vietnam Pro",
+                  font: "Be Vietnam Pro",
                   fontWeight: 600,
                   fontSize: {xs:"15px",md:"20px"},
-                  marginBottom: "10px",
+                  marginBottom: "0px",
                   pt: "10px",
                   pl: "10px",
                 }}
@@ -140,10 +140,10 @@ export default function WhyChoose() {
                 Nationwide Pickup and Delivery - Whenever, Wherever
               </Typography>
             </Box>
-            <Box>
+            <Box sx={{pt:"10px"}}>
               <Typography
                 sx={{
-                  fontFamily: "Be Vietnam Pro",
+                  font: "Be Vietnam Pro",
                   fontWeight: 400,
                   fontStyle: "normal",
                   fontSize: {xs:"10px",md:"16px"},
@@ -164,10 +164,10 @@ export default function WhyChoose() {
            <Grid item xs={12} md={6}>
           <Card
             sx={{
-              width: {xs:"250px",md:"500px"},
-              height: {xs:"150px",md:"200px"},
+              width: {xs:"250px",lg:"500px",md:"400px"},
+              height: {xs:"160px",lg:"200px",md:'220px'},
               borderRadius: "10px",
-              padding: {xs:"10px",md:"32px"},
+              padding: {xs:"10px",lg:"32px"},
               gap: "20px",
               bgcolor: "#E7F1EF",
             }}
@@ -181,7 +181,7 @@ export default function WhyChoose() {
               />
               <Typography
                 sx={{
-                  fontFamily: "Be Vietnam Pro",
+                  font: "Be Vietnam Pro",
                   fontWeight: 600,
                   fontSize: {xs:"15px",md:"20px"},
                   marginBottom: "10px",
@@ -192,10 +192,10 @@ export default function WhyChoose() {
                 Convenient Customer Pickup at Our Parcel Hub
               </Typography>
             </Box>
-            <Box>
+            <Box sx={{pt:"10px"}}>
               <Typography
                 sx={{
-                  fontFamily: "Be Vietnam Pro",
+                  font: "Be Vietnam Pro",
                   fontWeight: 400,
                   fontStyle: "normal",
                   fontSize: {xs:"10px",md:"16px"},
@@ -216,10 +216,10 @@ export default function WhyChoose() {
            <Grid item xs={12} md={6}>
           <Card
              sx={{
-              width: {xs:"250px",md:"500px"},
-              height: {xs:"150px",md:"200px"},
+              width: {xs:"250px",lg:"500px",md:"400px"},
+              height: {xs:"160px",lg:"200px",md:'220px'},
               borderRadius: "10px",
-              padding: {xs:"10px",md:"32px"},
+              padding: {xs:"10px",lg:"32px"},
               gap: "20px",
               bgcolor: "#E7F1EF",
             }}
@@ -233,7 +233,7 @@ export default function WhyChoose() {
               />
               <Typography
                 sx={{
-                  fontFamily: "Be Vietnam Pro",
+                  font: "Be Vietnam Pro",
                   fontWeight: 600,
                   fontSize: {xs:"15px",md:"20px"},
                   marginBottom: "10px",
@@ -244,10 +244,10 @@ export default function WhyChoose() {
                 Flexibility at Your Fingertips
               </Typography>
             </Box>
-            <Box>
+            <Box sx={{pt:"10px"}}>
               <Typography
                 sx={{
-                  fontFamily: "Be Vietnam Pro",
+                  font: "Be Vietnam Pro",
                   fontWeight: 400,
                   fontStyle: "normal",
                   fontSize: {xs:"10px",md:"16px"},

@@ -1,247 +1,160 @@
-import React from "react";
-import { Box, Container, Typography, Button, Stack, Card, Avatar } from "@mui/material";
+import React, { useState } from "react";
+import {
+  Box,
+  Container,
+  Typography,
+  Button,
+  Avatar,
+  Grid,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+} from "@mui/material";
 import x from "../../assets/logo/x.png";
 import plus from "../../assets/logo/plus.png";
 import logo5 from "../../assets/logo/logo5.png";
-import logo6 from "../../assets/logo/logo6.png";
 
 export default function FAQSection() {
+  const [expanded, setExpanded] = useState("panel1");
+
+  const handleChange = (panel) => (_event, newExpanded) => {
+    setExpanded(newExpanded ? panel : false);
+  };
+
   return (
     <>
       {/* FAQ MAIN SECTION */}
       <Box
         sx={{
-          width: "1340px",
-          height: "565px",
+          width: "100%",
           bgcolor: "#FFFFFF",
           pb: "80px",
+          mx: "auto",
         }}
       >
         <Container
           sx={{
-            display: "flex",
-            flexFlow: "row",
-            width: "1280px",
-            height: "708px",
+            width: { xs: "100%", lg: "1280px", md:'950px'},
+            height:{xs:"100%", md:"450px"},
             borderRadius: "12px",
             bgcolor: "#FFFFFF",
             position: "relative",
+            px: { xs: 2, md: 0 },
           }}
         >
-          {/* LEFT TEXT BLOCK */}
-          <Box
+          <Grid
+            container
+            spacing={{ xs: 4, md: 6 }}
             sx={{
-              width: "522px",
-              height: "233px",
+              width: "100%",
+              flexWrap: { xs: "wrap", md: "nowrap" },
             }}
           >
-            <Typography
-              sx={{
-                font: "Be Vietnam Pro ",
-                fontWeight: "600",
-                fontStyle: "SemiBold",
-                fontSize: "38px",
-                lineHeight: "120%",
-                letterSpacing: "0%",
-                textAlign: "left",
-              }}
-            >
-              Frequently Asked
-              <br />
-              Questions
-            </Typography>
-
-            <Typography
-              sx={{
-                font: "Be Vietnam Pro ",
-                fontWeight: "600",
-                fontStyle: "SemiBold",
-                fontSize: "16px",
-                lineHeight: "120%",
-                letterSpacing: "0%",
-                textAlign: "left",
-                pt: "10px",
-              }}
-            >
-              Still you have any questions? Contact our Team via {" "}
-              <span
-                style={{
-                  textDecoration: "underline",
-                  color: "#719dd8ff",
-                }}
-              >
-                support@Go Parcel.com
-              </span>
-            </Typography>
-
-            <Box sx={{ pt: "50px" }}>
-              <Button
+            {/* LEFT TEXT BLOCK */}
+            <Grid item xs={12} md={5}>
+              <Box
                 sx={{
-                  display: "flex",
-                  flexFlow: "row",
-                  width: "150px",
-                  height: "45px",
-                  borderRadius: "6px",
-                  p: "12px 16px 12px 16px",
-                  gap: "8px",
-                  bgcolor: "#3D8F81",
+                  width: "100%",
                 }}
               >
                 <Typography
                   sx={{
                     font: "Be Vietnam Pro",
-                    fontWeight: "500",
-                    fontStyle: "Medium",
-                    fontSize: "14px",
-                    color: "#FFFFFF",
+                    fontWeight: 600,
+                    fontSize: { xs: "28px", md: "38px" },
+                    lineHeight: "120%",
+                    textAlign: "left",
                   }}
                 >
-                  Check All FAQS
+                  Frequently Asked
+                  <br />
+                  Questions
                 </Typography>
-              </Button>
-            </Box>
-          </Box>
 
-          {/* RIGHT – FAQ CARDS COLUMN */}
-          <Box
-            sx={{
-              bgcolor: "#FFFFFF",
-              width: "738px",
-              height: "548px",
-            }}
-          >
-            {/* OPEN QUESTION CARD */}
-            <Box
-              sx={{
-                bgcolor: "#B6D5D0",
-                width: "738px",
-                height: "240px",
-                borderRadius: "6px",
-                gap: "24px",
-              }}
-            >
-              <Box sx={{ pt: "20px" }}>
-                <Container
+                <Typography
                   sx={{
-                    bgcolor: "#B6D5D0",
-                    width: "658px",
-                    height: "64px",
-                    gap: "30px",
-                    borderBottom: "1px",
+                    font: "Be Vietnam Pro",
+                    fontWeight: 600,
+                    fontSize: "16px",
+                    lineHeight: "120%",
+                    textAlign: "left",
+                    pt: "10px",
                   }}
                 >
-                  <Box sx={{ display: "flex" }}>
-                    <Box
-                      sx={{
-                        width: "584px",
-                        textAlign: "left",
-                        pt: "15px",
-                      }}
-                    >
-                      <Typography
-                        sx={{
-                          font: "Be Vietnam Pro",
-                          fontWeight: "500",
-                          fontStyle: "Medium",
-                          fontSize: "18px",
-                        }}
-                      >
-                        Question 1
-                      </Typography>
-                    </Box>
-
-                    <Box
-                      sx={{
-                        width: "44px",
-                        height: "44px",
-                        bgcolor: "#FFFFFF",
-                        borderRadius: "6px",
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                      }}
-                    >
-                      <Avatar
-                        src={x}
-                        sx={{ width: "24px", height: "24px" }}
-                      ></Avatar>
-                    </Box>
-                  </Box>
-                </Container>
-              </Box>
-
-              <Box sx={{ pt: "20px" }}>
-                <Container
-                  sx={{
-                    bgcolor: "#B6D5D0",
-                    width: "658px",
-                    height: "72px",
-                    gap: "30px",
-                    borderBottom: "1px",
-                  }}
-                >
-                  <Typography sx={{ textAlign: "left" }}>
-                    Lorem ipsum dolor sit amet consectetur. Tempus tincidunt etiam
-                    eget elit id imperdiet et. Cras eu sit dignissim lorem nibh
-                    et. Ac cum eget habitasse in velit fringilla feugiat senectus
-                    in.
-                  </Typography>
-                </Container>
-              </Box>
-            </Box>
-
-            {/* CLOSED QUESTION CARD 1 */}
-            <Box sx={{ pt: "30px" }}>
-              <Box
-                sx={{
-                  bgcolor: "#B6D5D0",
-                  width: "738px",
-                  height: "124px",
-                  borderRadius: "6px",
-                  gap: "24px",
-                  flexFlow: "row",
-                }}
-              >
-                <Box sx={{ pt: "20px" }}>
-                  <Container
-                    sx={{
-                      bgcolor: "#B6D5D0",
-                      width: "658px",
-                      height: "64px",
-                      gap: "30px",
-                      borderBottom: "1px",
+                  Still you have any questions? Contact our Team via{" "}
+                  <span
+                    style={{
+                      textDecoration: "underline",
+                      color: "#719dd8ff",
                     }}
                   >
-                    <Box
+                    support@Go Parcel.com
+                  </span>
+                </Typography>
+
+                <Box sx={{ pt: "40px" }}>
+                  <Button
+                    sx={{
+                      display: "flex",
+                      flexFlow: "row",
+                      width: "150px",
+                      height: "45px",
+                      borderRadius: "6px",
+                      p: "12px 16px",
+                      gap: "8px",
+                      bgcolor: "#3D8F81",
+                      textTransform: "none",
+                    }}
+                  >
+                    <Typography
                       sx={{
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
+                        font: "Be Vietnam Pro",
+                        fontWeight: 500,
+                        fontSize: "14px",
+                        color: "#FFFFFF",
                       }}
                     >
+                      Check All FAQS
+                    </Typography>
+                  </Button>
+                </Box>
+              </Box>
+            </Grid>
+
+            {/* RIGHT – FAQ ACCORDIONS */}
+            <Grid
+              item
+              xs={12}
+              md={7}
+              sx={{
+                position: "relative",
+                zIndex: 2, // keep above background
+              }}
+            >
+              <Box
+                sx={{
+                  width: "100%",
+                }}
+              >
+                {/* ========= ACCORDION 1 ========= */}
+                <Accordion
+                  expanded={expanded === "panel1"}
+                  onChange={handleChange("panel1")}
+                  disableGutters
+                  sx={{
+                    bgcolor: "#B6D5D0",
+                    borderRadius: "6px",
+                    boxShadow: "none",
+                    mb: 3,
+                    "&:before": { display: "none" },
+                  }}
+                >
+                  <AccordionSummary
+                    expandIcon={
                       <Box
                         sx={{
-                          width: "584px",
-                          textAlign: "left",
-                          pt: "10px",
-                        }}
-                      >
-                        <Typography
-                          sx={{
-                            font: "Be Vietnam Pro",
-                            fontWeight: "500",
-                            fontStyle: "Medium",
-                            fontSize: "18px",
-                          }}
-                        >
-                          Question 1
-                        </Typography>
-                      </Box>
-                      <Box sx={{ pt: "80px" }}></Box>
-                      <Box
-                        sx={{
-                          width: "44px",
-                          height: "44px",
+                          width: 32,
+                          height: 32,
                           bgcolor: "#FFFFFF",
                           borderRadius: "6px",
                           display: "flex",
@@ -250,85 +163,200 @@ export default function FAQSection() {
                         }}
                       >
                         <Avatar
-                          src={plus}
-                          sx={{ width: "24px", height: "24px" }}
-                        ></Avatar>
+                          src={expanded === "panel1" ? x : plus}
+                          sx={{ width: 18, height: 18 }}
+                        />
                       </Box>
-                    </Box>
-                  </Container>
-                </Box>
-              </Box>
-            </Box>
-
-            {/* CLOSED QUESTION CARD 2 */}
-            <Box sx={{ pt: "30px" }}></Box>
-            <Box
-              sx={{
-                bgcolor: "#B6D5D0",
-                width: "738px",
-                height: "124px",
-                borderRadius: "6px",
-                gap: "24px",
-              }}
-            >
-              <Box sx={{ pt: "20px" }}>
-                <Container
-                  sx={{
-                    bgcolor: "#B6D5D0",
-                    width: "658px",
-                    height: "64px",
-                    gap: "30px",
-                    borderBottom: "1px",
-                    borderRadius: "6px",
-                  }}
-                >
-                  <Box
+                    }
                     sx={{
-                      display: "flex",
-                      justifyContent: "center",
-                      alignItems: "center",
+                      px: 3,
+                      py: 2,
+                      borderBottom: "1px solid rgba(0,0,0,0.1)",
+                      minHeight: "unset",
+                      "& .MuiAccordionSummary-content": {
+                        margin: 0,
+                      },
                     }}
                   >
-                    <Box
+                    <Typography
                       sx={{
-                        width: "584px",
+                        font: "Be Vietnam Pro",
+                        fontWeight: 500,
+                        fontSize: "18px",
                         textAlign: "left",
-                        pt: "10px",
                       }}
                     >
-                      <Typography
+                      Question 1
+                    </Typography>
+                  </AccordionSummary>
+                  <AccordionDetails
+                    sx={{
+                      px: 3,
+                      py: 2.5,
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        textAlign: "left",
+                        font: "Be Vietnam Pro",
+                        fontSize: "14px",
+                      }}
+                    >
+                      Lorem ipsum dolor sit amet consectetur. Tempus tincidunt
+                      etiam eget elit id imperdiet et. Cras eu sit dignissim
+                      lorem nibh et. Ac cum eget habitasse in velit fringilla
+                      feugiat senectus in.
+                    </Typography>
+                  </AccordionDetails>
+                </Accordion>
+
+                {/* ========= ACCORDION 2 ========= */}
+                <Accordion
+                  expanded={expanded === "panel2"}
+                  onChange={handleChange("panel2")}
+                  disableGutters
+                  sx={{
+                    bgcolor: "#B6D5D0",
+                    borderRadius: "6px",
+                    boxShadow: "none",
+                    mb: 3,
+                    "&:before": { display: "none" },
+                  }}
+                >
+                  <AccordionSummary
+                    expandIcon={
+                      <Box
                         sx={{
-                          font: "Be Vietnam Pro",
-                          fontWeight: "500",
-                          fontStyle: "Medium",
-                          fontSize: "18px",
+                          width: 32,
+                          height: 32,
+                          bgcolor: "#FFFFFF",
+                          borderRadius: "6px",
+                          display: "flex",
+                          justifyContent: "center",
+                          alignItems: "center",
                         }}
                       >
-                        Question 1
-                      </Typography>
-                    </Box>
-                    <Box sx={{ pt: "80px" }}></Box>
-                    <Box
+                        <Avatar
+                          src={expanded === "panel2" ? x : plus}
+                          sx={{ width: 18, height: 18 }}
+                        />
+                      </Box>
+                    }
+                    sx={{
+                      px: 3,
+                      py: 2,
+                      borderBottom: "1px solid rgba(0,0,0,0.1)",
+                      minHeight: "unset",
+                      "& .MuiAccordionSummary-content": {
+                        margin: 0,
+                      },
+                    }}
+                  >
+                    <Typography
                       sx={{
-                        width: "44px",
-                        height: "44px",
-                        bgcolor: "#FFFFFF",
-                        borderRadius: "6px",
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
+                        font: "Be Vietnam Pro",
+                        fontWeight: 500,
+                        fontSize: "18px",
+                        textAlign: "left",
                       }}
                     >
-                      <Avatar
-                        src={plus}
-                        sx={{ width: "24px", height: "24px" }}
-                      ></Avatar>
-                    </Box>
-                  </Box>
-                </Container>
+                      Question 2
+                    </Typography>
+                  </AccordionSummary>
+                  <AccordionDetails
+                    sx={{
+                      px: 3,
+                      py: 2.5,
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        textAlign: "left",
+                        font: "Be Vietnam Pro",
+                        fontSize: "14px",
+                      }}
+                    >
+                      Lorem ipsum dolor sit amet consectetur. Tempus tincidunt
+                      etiam eget elit id imperdiet et. Cras eu sit dignissim
+                      lorem nibh et.
+                    </Typography>
+                  </AccordionDetails>
+                </Accordion>
+
+                {/* ========= ACCORDION 3 ========= */}
+                <Accordion
+                  expanded={expanded === "panel3"}
+                  onChange={handleChange("panel3")}
+                  disableGutters
+                  sx={{
+                    bgcolor: "#B6D5D0",
+                    borderRadius: "6px",
+                    boxShadow: "none",
+                    "&:before": { display: "none" },
+                  }}
+                >
+                  <AccordionSummary
+                    expandIcon={
+                      <Box
+                        sx={{
+                          width: 32,
+                          height: 32,
+                          bgcolor: "#FFFFFF",
+                          borderRadius: "6px",
+                          display: "flex",
+                          justifyContent: "center",
+                          alignItems: "center",
+                        }}
+                      >
+                        <Avatar
+                          src={expanded === "panel3" ? x : plus}
+                          sx={{ width: 18, height: 18 }}
+                        />
+                      </Box>
+                    }
+                    sx={{
+                      px: 3,
+                      py: 2,
+                      borderBottom: "1px solid rgba(0,0,0,0.1)",
+                      minHeight: "unset",
+                      "& .MuiAccordionSummary-content": {
+                        margin: 0,
+                      },
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        font: "Be Vietnam Pro",
+                        fontWeight: 500,
+                        fontSize: "18px",
+                        textAlign: "left",
+                      }}
+                    >
+                      Question 3
+                    </Typography>
+                  </AccordionSummary>
+                  <AccordionDetails
+                    sx={{
+                      px: 3,
+                      py: 2.5,
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        textAlign: "left",
+                        font: "Be Vietnam Pro",
+                        fontSize: "14px",
+                      }}
+                    >
+                      Lorem ipsum dolor sit amet consectetur. Tempus tincidunt
+                      etiam eget elit id imperdiet et. Cras eu sit dignissim
+                      lorem nibh et.
+                    </Typography>
+                  </AccordionDetails>
+                </Accordion>
               </Box>
-            </Box>
-          </Box>
+            </Grid>
+          </Grid>
 
           {/* BACKGROUND DECOR IMAGE (logo5) */}
           <Box
@@ -337,17 +365,17 @@ export default function FAQSection() {
             alt="abstract background"
             sx={{
               position: "absolute",
+              top: "115%",
+              left: "15%",
               transform: "translate(-50%, -50%)",
               width: "380px",
-              opacity: 0.9,
+              opacity: { xs: 0, md: 0.9 },
               zIndex: 0,
-              pt: "1250px",
-              pl: "230px",
+              pointerEvents: "none", 
             }}
           />
         </Container>
       </Box>
-      
     </>
   );
 }

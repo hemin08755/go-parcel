@@ -8,74 +8,60 @@ import link from "../assets/logo/in.png";
 import mail from "../assets/logo/mail.png";
 import call from "../assets/logo/call.png";
 import location from "../assets/logo/location.png";
+import msg from "../assets/logo/msg.png"
+import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
     <Box
       sx={{
-        display: "flex",
-        width: { xs: "100%", md: "1340px" },
-        height: { xs: "auto", md: "345px" },
+        width: { xs: "100%", sm: '100%', md: 'auto' },
         bgcolor: "#0C7362",
         position: "relative",
+        overflowX: "hidden",
+        display: "flex",
       }}
     >
-      <Box
+      <Container
+
         sx={{
-          pt: { xs: "16px", md: "60px" },
-          px: { xs: "16px", md: "70px" },
-          width: "100%",
+          pt: { xs: 3, md: 6 },
+          pb: { xs: 3, md: 4 },
+          px: { xs: 2, md: 0 },
+          width: { md: '950px', lg: '1280px' }
         }}
       >
-        <Grid>
-          {/* TOP SECTION */}
-          <Container
-            sx={{
-              width: { xs: "100%", md: "1340px" },
-              height: { xs: "auto", md: "184px" },
-              display: "flex",
-              flexDirection: { xs: "column", md: "row" }, // mobile: left block upar, right neeche
-              justifyContent: "space-between",
-              gap: { xs: 3, md: 0 },
-              px: 0,
-            }}
-          >
-            {/* LEFT */}
-            <Box
-              sx={{
-                height: { xs: "auto", md: "184px" },
-                width: { xs: "100%", md: "304px" },
-                display: "flex",
-                flexDirection: "column",
-                gap: "20px",
-              }}
-            >
-              {/* logo */}
+
+        <Grid
+          container
+          spacing={{ xs: 3, md: 5 }}
+          alignItems="flex-start"
+          justifyContent="space-between"
+        >
+
+          <Grid item xs={12} md={4}>
+            <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
+
               <Box
                 component="img"
                 src={logo6}
+                alt="Go Parcel"
                 sx={{
-                  width: { xs: "80px", md: "94px" },
-                  height: { xs: "45px", md: "54px" },
-                  borderRadius: "8px",
+                  width: { xs: 70, md: 94 },
+                  height: { xs: 40, md: 54 },
+                  objectFit: "contain",
+                  display: "block",
                 }}
               />
 
-              {/* contact */}
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  width: { xs: "100%", md: "304px" },
-                  gap: "10px",
-                }}
-              >
-                {/* email */}
+
+              <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+
                 <Box
                   sx={{
                     display: "flex",
                     flexDirection: "row",
-                    gap: "10px",
+                    gap: 1,
                     alignItems: "center",
                   }}
                 >
@@ -83,29 +69,30 @@ export default function Footer() {
                     component="img"
                     src={mail}
                     sx={{
-                      width: { xs: "16px", md: "20px" },
-                      height: { xs: "12px", md: "15px" },
+                      width: { xs: 15, md: 17, lg: "17.5px" },
+                      height: { xs: 11, md: 13, lg: "13.75px" },
                     }}
                   />
                   <Typography
                     sx={{
                       font: "Be Vietnam Pro",
                       fontWeight: 400,
-                      fontSize: { xs: "12px", md: "16px" },
+                      fontSize: { xs: 11, md: 16 },
                       lineHeight: "150%",
                       color: "#FFFFFF",
+                      wordBreak: "break-word",
                     }}
                   >
                     hello@Go Parcel247.com
                   </Typography>
                 </Box>
 
-                {/* phone */}
+
                 <Box
                   sx={{
                     display: "flex",
                     flexDirection: "row",
-                    gap: "10px",
+                    gap: 1,
                     alignItems: "center",
                   }}
                 >
@@ -113,15 +100,15 @@ export default function Footer() {
                     component="img"
                     src={call}
                     sx={{
-                      width: { xs: "16px", md: "20px" },
-                      height: { xs: "12px", md: "15px" },
+                      width: { xs: 14, md: 16, lg: "17.5px" },
+                      height: { xs: 14, md: 16, lg: "17.5px" },
                     }}
                   />
                   <Typography
                     sx={{
                       font: "Be Vietnam Pro",
                       fontWeight: 400,
-                      fontSize: { xs: "12px", md: "16px" },
+                      fontSize: { xs: 11, md: 16 },
                       lineHeight: "150%",
                       color: "#FFFFFF",
                     }}
@@ -130,12 +117,12 @@ export default function Footer() {
                   </Typography>
                 </Box>
 
-                {/* location */}
+
                 <Box
                   sx={{
                     display: "flex",
                     flexDirection: "row",
-                    gap: "10px",
+                    gap: 1,
                     alignItems: "center",
                   }}
                 >
@@ -143,15 +130,15 @@ export default function Footer() {
                     component="img"
                     src={location}
                     sx={{
-                      width: { xs: "16px", md: "20px" },
-                      height: { xs: "12px", md: "15px" },
+                      width: { xs: 11, md: 12, lg: "13.75px" },
+                      height: { xs: 14, md: 15, lg: "16.873794555664062px" },
                     }}
                   />
                   <Typography
                     sx={{
                       font: "Be Vietnam Pro",
                       fontWeight: 400,
-                      fontSize: { xs: "12px", md: "16px" },
+                      fontSize: { xs: 11, md: 16 },
                       lineHeight: "150%",
                       color: "#FFFFFF",
                     }}
@@ -161,66 +148,56 @@ export default function Footer() {
                 </Box>
               </Box>
             </Box>
+          </Grid>
 
-            {/* RIGHT – LINKS + SOCIAL */}
-            <Box
-              sx={{
-                width: { xs: "100%", md: "737px" },
-                height: { xs: "auto", md: "92px" },
-                display: "flex",
-                flexDirection: { xs: "column", md: "row" },
-                gap: { xs: 0, md: 3 },
-              }}
+
+          <Grid item xs={12} md={8}>
+            <Grid
+              container
+              spacing={{ xs: 5, md: 5, lg: 8, sm: 3 }}
+              justifyContent={{ xs: "center", lg: "flex-end" }}
             >
-              
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  width: "100%",
-                  gap: { xs: 0, md: 0 },
-                }}
-              >
-               
+
+              <Grid item xs={6} md={4}>
                 <Box
                   sx={{
                     display: "flex",
                     flexDirection: "column",
-                    width: { xs: "60%", md: "229.67px" },
-                    gap: "6px",
+                    gap: 0.75,
                     textAlign: "left",
                   }}
                 >
                   <Typography
+                    component={Link}
+                    to="/about"
+                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                     sx={{
                       font: "Be Vietnam Pro",
+                      textDecoration: "none",
                       fontWeight: 400,
-                      fontSize: { xs: "13px", md: "16px" },
+                      fontSize: { xs: 13, md: 16 },
                       lineHeight: "150%",
                       color: "#FFFFFF",
                     }}
                   >
                     About Us
                   </Typography>
-
                   <Typography
                     sx={{
                       font: "Be Vietnam Pro",
                       fontWeight: 400,
-                      fontSize: { xs: "13px", md: "16px" },
+                      fontSize: { xs: 12, md: 16 },
                       lineHeight: "150%",
                       color: "#FFFFFF",
                     }}
                   >
                     Refund and cancellation
                   </Typography>
-
                   <Typography
                     sx={{
                       font: "Be Vietnam Pro",
                       fontWeight: 400,
-                      fontSize: { xs: "13px", md: "16px" },
+                      fontSize: { xs: 13, md: 16 },
                       lineHeight: "150%",
                       color: "#FFFFFF",
                     }}
@@ -228,34 +205,34 @@ export default function Footer() {
                     FAQS
                   </Typography>
                 </Box>
+              </Grid>
 
-              
+
+              <Grid item xs={6} md={4}>
                 <Box
                   sx={{
                     display: "flex",
                     flexDirection: "column",
-                    width: { xs: "50%", md: "229.67px" },
-                    gap: "6px",
-                    textAlign: { xs: "right", md: "left" },
+                    gap: 0.75,
+                    textAlign: "left",
                   }}
                 >
                   <Typography
                     sx={{
                       font: "Be Vietnam Pro",
                       fontWeight: 400,
-                      fontSize: { xs: "13px", md: "16px" },
+                      fontSize: { xs: 13, md: 16 },
                       lineHeight: "150%",
                       color: "#FFFFFF",
                     }}
                   >
                     Become a courier
                   </Typography>
-
                   <Typography
                     sx={{
                       font: "Be Vietnam Pro",
                       fontWeight: 400,
-                      fontSize: { xs: "13px", md: "16px" },
+                      fontSize: { xs: 13, md: 16 },
                       lineHeight: "150%",
                       color: "#FFFFFF",
                     }}
@@ -263,149 +240,161 @@ export default function Footer() {
                     Deliver a courier
                   </Typography>
                 </Box>
-              </Box>
+              </Grid>
 
-             
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  width: { xs: "100%", md: "229.67px" },
-                  gap: "8px",
-                  alignItems: { xs: "center", md: "flex-start" },
-                  textAlign: { xs: "center", md: "left" },
-                  mt: { xs: 2, md: 0 },
-                }}
-              >
-                <Typography
-                  sx={{
-                    font: "Be Vietnam Pro",
-                    fontWeight: 400,
-                    fontSize: { xs: "14px", md: "18px" },
-                    lineHeight: "150%",
-                    color: "#FFFFFF",
-                  }}
-                >
-                  Social Profiles
-                </Typography>
 
+              <Grid item xs={12} md={4}>
                 <Box
                   sx={{
                     display: "flex",
-                    flexDirection: "row",
-                    gap: "10px",
-                    justifyContent: { xs: "center", md: "flex-start" },
+                    flexDirection: "column",
+                    gap: 1,
+                    alignItems: { xs: "center", md: "flex-start" },
+                    textAlign: { xs: "center", md: "left" },
                   }}
                 >
-                  {[fb, twi, insta, link].map((icon, i) => (
-                    <Box
-                      key={i}
-                      sx={{
-                        width: "22px",
-                        height: "22px",
-                        borderRadius: "6px",
-                        bgcolor: "#F8FEDB",
-                        p: "12px",
-                        border: "#F1FDB7",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                      }}
-                    >
+                  <Typography
+                    sx={{
+                      font: "Be Vietnam Pro",
+                      fontWeight: 400,
+                      fontSize: { xs: 14, md: 18 },
+                      lineHeight: "150%",
+                      color: "#FFFFFF",
+                    }}
+                  >
+                    Social Profiles
+                  </Typography>
+
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "row",
+                      gap: 1.25,
+                      justifyContent: { xs: "center", md: "flex-start" },
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    {[
+                      { icon: fb, url: "https://www.facebook.com" },
+                      { icon: twi, url: "https://twitter.com" },
+                      { icon: insta, url: "https://www.instagram.com" },
+                      { icon: link, url: "https://www.linkedin.com" },
+                    ].map((item, i) => (
                       <Box
-                        component="img"
-                        src={icon}
-                        sx={{ width: "22px", height: "22px" }}
-                      />
-                    </Box>
-                  ))}
+                        key={i}
+                        component="a"
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        sx={{
+                          width: { md: 30, xs: 20, lg: 40, sm: 20 },
+                          height: { md: 30, xs: 20, lg: 40, sm: 20 },
+                          borderRadius: "6px",
+                          bgcolor: "#F8FEDB",
+                          p: "8px",
+                          border: "1px solid #F1FDB7",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          textDecoration: "none",
+                        }}
+                      >
+                        <Box
+                          component="img"
+                          src={item.icon}
+                          sx={{ width: 22, height: 22 }}
+                        />
+                      </Box>
+                    ))}
+                  </Box>
                 </Box>
-              </Box>
-            </Box>
-          </Container>
-
-          {/* DIVIDER */}
-          <Container sx={{ pt: "30px", px: 0 }}>
-            <Box sx={{ display: "flex" }}>
-              <Divider
-                orientation="horizontal"
-                flexItem
-                sx={{
-                  border: "1px solid",
-                  width: { xs: "100%", md: "1100px" },
-                  color: "#F1FDB7",
-                }}
-              />
-            </Box>
-          </Container>
-
-        
-<Container
-  sx={{
-    height: "auto",
-    width: { xs: "100%", md: "1280px" },
-    display: "flex",
-    flexDirection: { xs: "column", md: "row" },
-    alignItems: { xs: "center", md: "center" },    
-    justifyContent: { xs: "center", md: "space-between" },
-    gap: { xs: 1.5, md: "30px" },
-    textAlign: { xs: "center", md: "left" }, 
-    pt: {xs:'0',md:"30px"},
-  }}
->
-
-  <Typography
-    sx={{
-      font: "Be Vietnam Pro",
-      fontWeight: 400,
-      fontStyle: "normal",
-      fontSize: { xs: "12px", md: "14px" },
-      lineHeight: "150%",
-      color: "#FFFFFF",
-    }}
-  >
-    © 2024 Go Parcel. All rights reserved.
-  </Typography>
-
-
-  <Box
-    sx={{
-      display: "flex",
-      gap: "24px",
-      justifyContent: { xs: "center", md: "flex-start" }, 
-      width: { xs: "100%", md: "auto" }, 
-      pl: { xs: 0, md: "635px" },    }}
-  >
-    <Typography
-      sx={{
-        font: "Be Vietnam Pro",
-        fontWeight: 400,
-        fontStyle: "normal",
-        fontSize: { xs: "12px", md: "14px" },
-        lineHeight: "150%",
-        color: "#FFFFFF",
-      }}
-    >
-      Privacy Policy
-    </Typography>
-
-    <Typography
-      sx={{
-        font: "Be Vietnam Pro",
-        fontWeight: 400,
-        fontStyle: "normal",
-        fontSize: { xs: "12px", md: "14px" },
-        lineHeight: "150%",
-        color: "#FFFFFF",
-      }}
-    >
-      Terms and condition
-    </Typography>
-  </Box>
-</Container>
-
+              </Grid>
+            </Grid>
+          </Grid>
         </Grid>
-      </Box>
+
+
+        <Box sx={{ pt: { xs: 3, md: 4 } }}>
+          <Divider
+            sx={{
+              borderColor: "#F1FDB7",
+              opacity: 1,
+              width: { xs: "auto", sm: 700, md: 930, lg: 1200 }
+            }}
+          />
+        </Box>
+        <Box
+          component="img"
+          src={msg}
+          alt="Msg"
+          sx={{
+            width: { xs: "40px", sm: "60px", lg: "80px", md: '70px' },
+            height: "auto",
+            position: "absolute",
+            right: { lg: 65, xs: 10, sm: 10, md: 20, xl: 650 },
+            bottom: { lg: 60, xs: 70, sm: 45, md: 60 }
+          }}
+        />
+
+
+        <Grid
+          container
+          alignItems="center"
+          justifyContent={{ xs: "center", md: "space-between", sm: 'space-between', lg: 'space-between' }}
+          sx={{ pt: { xs: 1.5, md: 2.5 } }}
+          rowSpacing={{ xs: 1, md: 0 }}
+        >
+          <Grid item xs={12} md="auto">
+            <Typography
+              sx={{
+                font: "Be Vietnam Pro",
+                fontWeight: 400,
+                fontSize: { xs: 12, md: 14 },
+                lineHeight: "150%",
+                color: "#FFFFFF",
+                textAlign: { xs: "center", md: "left" },
+              }}
+            >
+              © 2024 Go Parcel. All rights reserved.
+            </Typography>
+          </Grid>
+
+          <Grid item xs={12} md="auto">
+            <Box
+              sx={{
+                display: "flex",
+                gap: { lg: 2, xs: 2 },
+                justifyContent: { xs: "left", md: "flex-end" },
+                flexDirection: { xs: "row", md: "row" },
+                alignItems: "center",
+              }}
+            >
+              <Typography
+                sx={{
+                  font: "Be Vietnam Pro",
+                  fontWeight: 400,
+                  fontSize: { xs: 12, md: 14 },
+                  lineHeight: "150%",
+                  color: "#FFFFFF",
+                }}
+              >
+                Privacy Policy
+              </Typography>
+              <Typography
+                sx={{
+                  font: "Be Vietnam Pro",
+                  fontWeight: 400,
+                  fontSize: { xs: 12, md: 14 },
+                  lineHeight: "150%",
+                  color: "#FFFFFF",
+                }}
+              >
+                Terms and condition
+              </Typography>
+            </Box>
+          </Grid>
+        </Grid>
+      </Container>
     </Box>
   );
 }
