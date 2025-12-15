@@ -1,5 +1,6 @@
 import React from "react";
-import { Box, Button, Container, Typography, Grid } from "@mui/material";
+import { Box, Button, Container, Typography } from "@mui/material";
+import Grid from "@mui/material/Grid";
 import Vector from "../../assets/logo/Vector.png";
 import star from "../../assets/logo/star.png";
 
@@ -8,14 +9,13 @@ export default function SMEOffer() {
     <Box
       sx={{
         width: "100%",
-        height:'170px',
         backgroundColor: "#000",
-        pt: { xs: "30px", md: "100px" },
-        pb: { xs: "30px", md: "100px" },
+        pt: { xs: "40px", md: "80px" },
+        pb: { xs: "40px", md: "80px" },
         display: "flex",
-        justifyContent: "center", 
+        justifyContent: "center",
         position: "relative",
-        overflow: "visible",
+        overflow: "hidden",
         zIndex: 7,
       }}
     >
@@ -26,7 +26,7 @@ export default function SMEOffer() {
           textAlign: "left",
         }}
       >
-       
+        {/* BACKGROUND VECTORS */}
         <Box
           component="img"
           src={Vector}
@@ -34,11 +34,10 @@ export default function SMEOffer() {
           sx={{
             position: "absolute",
             left: { xs: "-10px", md: "-30px" },
-            paddingBottom: { xs: "50px", md: "100px" },
-            bottom: "0",
-            width: { xs: "50px", md: "119.4px" },
-            height: { xs: "50px", md: "119.4px" },
-            opacity: "0.9",
+            bottom: 0,
+            width: { xs: "40px", md: "90px" },
+            height: { xs: "40px", md: "90px" },
+            opacity: 0.9,
             zIndex: 1,
           }}
         />
@@ -48,13 +47,11 @@ export default function SMEOffer() {
           alt="vector"
           sx={{
             position: "absolute",
-            left: { xs: "-10px", md: "-30px" },
-            paddingBottom: { xs: "30px", md: "50px" },
-            paddingLeft: { xs: "250px", md: "800px" },
-            bottom: "0",
-            width: { xs: "50px", md: "119.4px" },
-            height: { xs: "50px", md: "119.4px" },
-            opacity: "0.8",
+            right: { xs: "-10px", md: "-30px" },
+            bottom: { xs: "10px", md: "20px" },
+            width: { xs: "40px", md: "90px" },
+            height: { xs: "40px", md: "90px" },
+            opacity: 0.8,
             zIndex: 1,
           }}
         />
@@ -64,13 +61,11 @@ export default function SMEOffer() {
           alt="vector"
           sx={{
             position: "absolute",
-            left: { xs: "-10px", lg: "-30px" },
-            paddingBottom: { xs: "160px", lg: "300px" },
-            paddingLeft: { xs: "230px", lg: "750px" },
-            bottom: "0",
-            width: { xs: "50px", lg: "119.4px" },
-            height: { xs: "50px", lg: "119.4px" },
-            opacity: "0.8",
+            right: { xs: "40px", lg: "120px" },
+            top: { xs: "-10px", lg: "-30px" },
+            width: { xs: "40px", lg: "90px" },
+            height: { xs: "40px", lg: "90px" },
+            opacity: 0.8,
             zIndex: 1,
           }}
         />
@@ -78,27 +73,26 @@ export default function SMEOffer() {
         {/* MAIN CONTENT IN GRID */}
         <Grid
           container
-          justifyContent="flex"
-          alignItems="center"
           spacing={2}
+          alignItems="center"
         >
           {/* LEFT: HEADING + TEXT + BUTTON */}
-          <Grid item xs={12} md={8}>
+          <Grid size={{ xs: 12, md: 12 }}>
             <Box
               sx={{
                 display: "flex",
                 flexDirection: "column",
-                width: { xs: "auto", md: "auto" ,sm:'600px'},
-                gap: "30px",
-                maxWidth: "900px",
-                alignItems: { xs: "flex-start", md: "flex-start" },
+                width: "100%",
+                gap: { xs: "16px", md: "24px" },
+                maxWidth: { xs: "100%", md: "900px" },
+                alignItems: "flex-start",
               }}
             >
               <Typography
                 sx={{
                   fontFamily: '"Be Vietnam Pro", sans-serif',
                   fontWeight: 600,
-                  fontSize: { xs: "16px", md: "48px",sm:'25px' },
+                  fontSize: { xs: "20px", sm: "28px", md: "40px", lg: "48px" },
                   lineHeight: "120%",
                   color: "#FFF",
                 }}
@@ -110,7 +104,7 @@ export default function SMEOffer() {
                 sx={{
                   fontFamily: '"Be Vietnam Pro", sans-serif',
                   fontWeight: 400,
-                  fontSize: { xs: "10px", md: "18px" ,sm:'13px'},
+                  fontSize: { xs: "12px", sm: "14px", md: "18px" },
                   lineHeight: "150%",
                   color: "#D1D1D1",
                   maxWidth: "955px",
@@ -124,8 +118,9 @@ export default function SMEOffer() {
 
               <Button
                 sx={{
-                  width: { xs: "120px", md: "310px" },
-                  height: { xs: "30px", md: "65px" },
+                  mt: { xs: 1, md: 2 },
+                  width: { xs: "140px", sm: "160px", md: "220px" },
+                  height: { xs: "34px", sm: "38px", md: "48px" },
                   borderRadius: { xs: "4px", md: "8px" },
                   backgroundColor: "#E0C67C",
                   "&:hover": { backgroundColor: "#E0C67C" },
@@ -135,7 +130,7 @@ export default function SMEOffer() {
                   sx={{
                     fontFamily: '"Be Vietnam Pro", sans-serif',
                     fontWeight: 600,
-                    fontSize: { xs: "10px", md: "20px" },
+                    fontSize: { xs: "11px", sm: "12px", md: "18px" },
                     lineHeight: "150%",
                     color: "#000",
                   }}
@@ -147,14 +142,13 @@ export default function SMEOffer() {
           </Grid>
 
           {/* RIGHT: STAR */}
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Box
               sx={{
                 display: "flex",
                 justifyContent: { xs: "flex-start", md: "flex-end" },
                 alignItems: "center",
-                height: "100%",
-                mt: { xs: 4, md: 0 },
+                mt: { xs: 3, md: 0 },
               }}
             >
               <Box
@@ -162,11 +156,21 @@ export default function SMEOffer() {
                 src={star}
                 alt="Star"
                 sx={{
-                  width: { xs: "40px", sm: "120px", lg: "150px" ,sm:'70px',md:'100px'},
+                  width: {
+                    xs: "60px",
+                    sm: "80px",
+                    md: "120px",
+                    lg: "140px",
+                  },
                   height: "auto",
-                  position:{xs:"absolute",sm:"relative",md:"none"},
-                  right:{xs:"4px",sm:"4px",md:"-880px",lg:'-150px'},
-                  top:{xs:'80px',sm:'10px',md:'-250px',lg:'-15px'}
+                  position: { xs: "absolute", sm: "absolute", md: "absolute" },
+                  right: {
+                    xs: "4px",
+                    sm: "4px",
+                    md: "4px",
+                    lg: "4px",
+                  },
+                  top: { xs: "130px", sm: "110px", md: "150px", lg: "140px" },
                 }}
               />
             </Box>

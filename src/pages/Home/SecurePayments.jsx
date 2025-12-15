@@ -1,5 +1,6 @@
 import React from "react";
-import { Box, Container, Typography, Grid } from "@mui/material";
+import { Box, Container, Typography } from "@mui/material";
+import Grid from "@mui/material/Grid";
 import cash from "../../assets/logo/cash.png";
 import card from "../../assets/logo/card.png";
 import bal from "../../assets/logo/bal.png";
@@ -13,7 +14,6 @@ const PayMethod = ({ src, alt, label }) => (
       gap: 1,
     }}
   >
-   
     <Box
       component="img"
       src={src}
@@ -55,8 +55,7 @@ export default function SecurePayments() {
           alignItems="center"
           justifyContent="space-between"
         >
-
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: "auto", sm: "auto" }}>
             <Typography
               sx={{
                 fontFamily: '"Be Vietnam Pro", sans-serif',
@@ -66,17 +65,18 @@ export default function SecurePayments() {
                 color: "#262626",
               }}
             >
-              Secured Payments and<br />
+              Secured Payments and
+              <br />
               Different Payment methods
             </Typography>
           </Grid>
 
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: "auto", sm: "auto" }}>
             <Box
               sx={{
                 display: "flex",
-                justifyContent: { xs: "center", md: "flex-end" },
-                gap: { xs: 4, md: 10 },
+                justifyContent: { xs: "left", md: "flex-end" },
+                gap: { xs: 4, md: 4, lg: 8 },
               }}
             >
               <PayMethod src={cash} alt="Cash" label="Cash" />

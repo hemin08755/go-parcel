@@ -5,11 +5,11 @@ import {
   Typography,
   Button,
   Avatar,
-  Grid,
   Accordion,
   AccordionSummary,
   AccordionDetails,
 } from "@mui/material";
+import Grid from "@mui/material/Grid";
 import x from "../../assets/logo/x.png";
 import plus from "../../assets/logo/plus.png";
 import logo5 from "../../assets/logo/logo5.png";
@@ -34,8 +34,8 @@ export default function FAQSection() {
       >
         <Container
           sx={{
-            width: { xs: "100%", lg: "1280px", md:'950px'},
-            height:{xs:"100%", md:"450px"},
+            width: { xs: "100%", lg: "1280px", md: "950px" },
+            height: { xs: "100%", md: "450px" },
             borderRadius: "12px",
             bgcolor: "#FFFFFF",
             position: "relative",
@@ -51,7 +51,7 @@ export default function FAQSection() {
             }}
           >
             {/* LEFT TEXT BLOCK */}
-            <Grid item xs={12} md={5}>
+            <Grid size={{ xs: 12, md: 5 }}>
               <Box
                 sx={{
                   width: "100%",
@@ -123,9 +123,7 @@ export default function FAQSection() {
 
             {/* RIGHT – FAQ ACCORDIONS */}
             <Grid
-              item
-              xs={12}
-              md={7}
+              size={{ xs: 12, md: 7 }}
               sx={{
                 position: "relative",
                 zIndex: 2, // keep above background
@@ -371,7 +369,7 @@ export default function FAQSection() {
               width: "380px",
               opacity: { xs: 0, md: 0.9 },
               zIndex: 0,
-              pointerEvents: "none", 
+              pointerEvents: "none",
             }}
           />
         </Container>

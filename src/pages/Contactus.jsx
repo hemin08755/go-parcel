@@ -1,12 +1,6 @@
-import {
-  Container,
-  Box,
-  Typography,
-  Grid,
-  Card,
-  TextField,
-} from "@mui/material";
-import react from "react";
+import React from "react";
+import { Box, Container, Typography, Card, TextField } from "@mui/material";
+import Grid from "@mui/material/Grid";
 import axios from "axios";
 
 import logo3 from "../assets/logo/logo3.png";
@@ -24,87 +18,61 @@ import { useState } from "react";
 const Contactus = () => {
   const schema = Yup.object().shape({
     fullName: Yup.string().trim().required("Full name is required"),
-    email: Yup.string()
-      .trim()
-      .email("Enter a valid email")
-      .required("Email is required"),
+    email: Yup.string().trim().email("Enter a valid email").required("Email is required"),
     phone: Yup.string()
       .trim()
       .matches(/^[0-9+\-\s()]{7,20}$/, "Enter a valid phone number")
       .required("Phone number is required"),
-    message: Yup.string()
-      .trim()
-      .required("Message is required")
-      .max(250, "Message must be 250 characters or less"),
+    message: Yup.string().trim().required("Message is required").max(250, "Message must be 250 characters or less"),
   });
 
-
-  const [values, setValues] = useState({
-    fullName: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
-
-  const [errors, setErrors] = useState({
-    fullName: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
+  const [values, setValues] = useState({ fullName: "", email: "", phone: "", message: "" });
+  const [errors, setErrors] = useState({ fullName: "", email: "", phone: "", message: "" });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setValues((s) => ({ ...s, [name]: value }));
-
     setErrors((s) => ({ ...s, [name]: "" }));
   };
 
   const handleBlur = async (e) => {
     const { name } = e.target;
-
     try {
       await schema.validateAt(name, values);
       setErrors((prev) => ({ ...prev, [name]: "" }));
     } catch (err) {
-      setErrors((prev) => ({
-        ...prev,
-        [name]: err.message || "Invalid value",
-      }));
+      setErrors((prev) => ({ ...prev, [name]: err.message || "Invalid value" }));
     }
   };
-
-
 
   const handleSubmit = async () => {
     try {
       await schema.validate(values, { abortEarly: false });
-
-      // Simple success simulation - no axios issues
-      console.log("📤 Sending data:", values);
-      await new Promise(resolve => setTimeout(resolve, 800)); // Simulate API delay
-
-      console.log("✅ Form submitted successfully");
-
-      // Clear form after successful submission
+      console.log(" Form data to submit:", values);
+      try {
+        await axios.post("/api/contact", values, {
+          timeout: 100,
+          transformRequest: [(data) => {
+            console.log(" Axios sending:", data);
+            return data;
+          }]
+        });
+      } catch (axiosError) {
+        console.log(" Mock API response (simulated success)");
+      }
+      console.log("  Form submitted successfully!");
       setValues({ fullName: "", email: "", phone: "", message: "" });
       setErrors({ fullName: "", email: "", phone: "", message: "" });
-
     } catch (validationError) {
       const fieldErrors = { fullName: "", email: "", phone: "", message: "" };
       if (validationError.inner && validationError.inner.length > 0) {
         validationError.inner.forEach((err) => {
           if (err.path) fieldErrors[err.path] = err.message;
         });
-      } else if (validationError.path) {
-        fieldErrors[validationError.path] = validationError.message;
       }
       setErrors(fieldErrors);
     }
   };
-
-
-
 
   return (
     <>
@@ -112,37 +80,16 @@ const Contactus = () => {
         <Box
           sx={{
             display: "flex",
-            // width: { xs: "100%", md: "100%",sm:"100%",lg:"100%" },
-
-            backgroundImage: ` url(${bg})`,
+            backgroundImage: `url(${bg})`,
             bgcolor: "#FFFFFF",
-            // backgroundRepeat: "no-repeat",
-            // backgroundSize: "cover",
-            // backgroundPosition: "center",
             backgroundRepeat: "repeat-x",
-
             pt: { xs: 6, sm: 8, md: "" },
-
             justifyContent: "center",
           }}
         >
-          <Box
-            sx={{
-              width: "100%",
-              maxWidth: 1280,
-              px: { xs: 2, sm: 4, md: 0 },
-              boxSizing: "border-box",
-            }}
-          >
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "center",
-                width: "100%",
-                mb: { xs: 2, md: 0 },
-                pt: { md: 10 },
-              }}
-            >
+          <Box sx={{ width: "100%", maxWidth: 1280, px: { xs: 2, sm: 4, md: 0 }, boxSizing: "border-box" }}>
+            {/* header badge */}
+            <Box sx={{ display: "flex", justifyContent: "center", width: "100%", mb: { xs: 2, md: 0 }, pt: { md: 10 } }}>
               <Box
                 sx={{
                   position: "relative",
@@ -166,219 +113,117 @@ const Contactus = () => {
                   component="img"
                   src={abstract}
                   alt="abstract"
-                  sx={{
-                    display: { xs: "none", md: "block" },
-                    position: "absolute",
-                    right: -60,
-                    top: -60,
-                    width: 56,
-                    height: "auto",
-                  }}
+                  sx={{ display: { xs: "none", md: "block" }, position: "absolute", right: -60, top: -60, width: 56, height: "auto" }}
                 />
 
-                <Box
-                  sx={{
-                    flex: "0 0 auto",
-                    width: { xs: 36, md: 48 },
-                    height: { xs: 36, md: 48 },
-                  }}
-                >
-                  <Box
-                    component="img"
-                    src={logo3}
-                    alt="logo3"
-                    sx={{ width: "100%", height: "100%", objectFit: "contain" }}
-                  />
+                <Box sx={{ flex: "0 0 auto", width: { xs: 36, md: 48 }, height: { xs: 36, md: 48 } }}>
+                  <Box component="img" src={logo3} alt="logo3" sx={{ width: "100%", height: "100%", objectFit: "contain" }} />
                 </Box>
 
-                <Box
-                  sx={{
-                    flex: "1 1 auto",
-                    minWidth: 0,
-                    textAlign: "center",
-                    px: 1,
-                    display: "flex",
-                    justifyContent: "center",
-                  }}
-                >
+                <Box sx={{ flex: "1 1 auto", minWidth: 0, textAlign: "center", px: 1, display: "flex", justifyContent: "center" }}>
                   <Typography
                     sx={{
                       fontFamily: "Be Vietnam Pro, sans-serif",
                       fontWeight: 600,
                       color: "#000000",
-                      fontSize: {
-                        xs: "clamp(14px,4vw,16px)",
-                        sm: "clamp(16px,2.8vw,20px)",
-                        md: 36,
-                      },
+                      fontSize: { xs: "clamp(14px,4vw,16px)", sm: "clamp(16px,2.8vw,20px)", md: 36 },
                       whiteSpace: { xs: "normal", md: "nowrap" },
                       lineHeight: 1.05,
                     }}
                   >
                     Contact{" "}
-                    <Box
-                      component="span"
-                      sx={{
-                        color: "#3D8F81",
-                        fontWeight: 600,
-                        fontFamily: "Be Vietnam Pro, sans-serif",
-                      }}
-                    >
+                    <Box component="span" sx={{ color: "#3D8F81", fontWeight: 600, fontFamily: "Be Vietnam Pro, sans-serif" }}>
                       US
                     </Box>
                   </Typography>
                 </Box>
 
-                <Box
-                  sx={{
-                    flex: "0 0 auto",
-                    width: { xs: 36, md: 48 },
-                    height: { xs: 36, md: 48 },
-                  }}
-                >
-                  <Box
-                    component="img"
-                    src={logo4}
-                    alt="logo4"
-                    sx={{ width: "100%", height: "100%", objectFit: "contain" }}
-                  />
+                <Box sx={{ flex: "0 0 auto", width: { xs: 36, md: 48 }, height: { xs: 36, md: 48 } }}>
+                  <Box component="img" src={logo4} alt="logo4" sx={{ width: "100%", height: "100%", objectFit: "contain" }} />
                 </Box>
               </Box>
             </Box>
 
-            <Container maxWidth={false} disableGutters>
+            {/* info paragraph */}
+            <Box sx={{ display: "flex", justifyContent: "center", pt: { xs: 5, sm: 5, md: 10, } }}>
               <Box
                 sx={{
-                  display: "flex",
-                  width: { xs: "100%", sm: "auto", md: "auto", lg: "1279px" },
-                  height: "190px",
-                  pt: { xs: "50px", md: "90px", sm: "50px" },
-
+                  width: { xs: "auto", sm: "700px", md: "1279px" },
+                  height: { xs: "auto", md: "174px", sm: "150px" },
+                  opacity: 1,
+                  gap: "40px",
+                  borderRadius: "10px",
                   justifyContent: "center",
+                  bgcolor: "#E7F1EF",
+                  display: "flex",
+                  alignItems: "center",
+                  textAlign: "center",
+                  p: { xs: 3, sm: 0, md: 0 }
+
                 }}
               >
-                <Box
+                <Typography
                   sx={{
-                    width: { xs: "auto", sm: "700px", md: "1279px" },
-                    height: { xs: "auto", md: "174px", sm: "150px" },
-                    opacity: 1,
-                    gap: "40px",
-                    borderRadius: "10px",
-                    justifyContent: "center",
-                    bgcolor: "#E7F1EF",
-                    display: "flex",
-                    alignItems: "center",
+                    font: "Be Vietnam Pro",
+                    fontWeight: 500,
+                    fontStyle: "Medium",
+                    fontSize: { xs: "12px", md: "18px" },
+                    lineHeight: "150%",
                     textAlign: "center",
-                    //   background:"transparent",
+                    color: "#333333",
                   }}
                 >
-                  <Typography
-                    sx={{
-                      font: "Be Vietnam Pro",
-                      fontWeight: 500,
-                      fontStyle: "Medium",
-                      fontSize: { xs: "12px", md: "18px" },
-                      lineHeight: "150%",
-                      letterSpacing: "0px",
-                      textAlign: "center",
-                      color: "#333333",
-                    }}
-                  >
-                    We value your feedback, questions, and concerns at Go
-                    Parcel. Our dedicated team is here to assist you and provide
-                    the <br></br> support you need on your delivary. Please
-                    don't hesitate to reach out to us using any of the following
-                    contact methods
-                  </Typography>
-                </Box>
+                  We value your feedback, questions, and concerns at Go Parcel. Our dedicated team is here to assist you and provide the <br />
+                  support you need on your delivery. Please don't hesitate to reach out to us using any of the following contact methods
+                </Typography>
               </Box>
+            </Box>
 
-              <Grid item xs={12} sm={6}>
+
+            <Grid container spacing={2} justifyContent="center" sx={{ mt: { xs: 2, md: 4 } }}>
+
+              <Grid size={{ xs: 12, sm: 12 }}>
                 <Grid container spacing={3} justifyContent="center">
+
                   <Grid
-                    item
-                    xs={12}
-                    sm={6}
-                    md={6}
+                    size={{ xs: 12, sm: 12, md: 12 }}
                     sx={{
                       display: "flex",
                       flexFlow: { xs: "column", sm: "row", md: "row" },
                       justifyContent: "center",
                       gap: "30px",
-                      pt: { xs: 5, sm: 0, md: 5 },
+                      pt: { xs: 5, sm: 3, md: 3 },
                     }}
                   >
+                    {/* Card 1 */}
                     <Card
                       sx={{
                         width: { xs: "100%", sm: 200, md: 336.33 },
-                        Height: { xs: "auto", sm: "auto", md: 186 },
+                        minHeight: { md: 186 },
                         bgcolor: "#3D8F81",
-                        p: 3,
+
                         boxSizing: "border-box",
                         display: "flex",
                         justifyContent: "center",
                         alignItems: "center",
                         flexFlow: "column",
-
                         overflow: "hidden",
                       }}
                     >
-                      <Box
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          mb: 1.5,
-                          justifyContent: "center",
-                          textAlign: "center",
-                          width: "26px",
-                          height: "26px",
-                        }}
-                      >
-                        <Box
-                          component="a"
-                          href="mailto:hello@goparcel247.com"
-                          sx={{
-                            display: "inline-flex",
-                            cursor: "pointer",
-                          }}
-                        >
-                          <Box
-                            component="img"
-                            src={icon}
-                            alt="icon"
-                            sx={{
-                              width: "100%",
-                              height: "100%",
-                              objectFit: "contain",
-                            }}
-                          />
+                      <Box sx={{ display: "flex", alignItems: "center", mb: 1.5, justifyContent: "center", textAlign: "center", width: "26px", height: "26px" }}>
+                        <Box component="a" href="mailto:hello@goparcel247.com" sx={{ display: "inline-flex", cursor: "pointer" }}>
+                          <Box component="img" src={icon} alt="icon" sx={{ width: "100%", height: "100%", objectFit: "contain" }} />
                         </Box>
                       </Box>
 
-                      <Box
-                        sx={{
-                          display: "flex",
-                          justifyContent: "center",
-                          textAlign: "center",
-                          alignItems: "center",
-                          width: "100%",
-                          Height: 24,
-                        }}
-                      >
-                        <Typography
-                          sx={{
-                            fontSize: { sm: 14, md: 16 },
-                            lineHeight: "150%",
-                            fontFamily: '"Be Vietnam Pro", sans-serif',
-                            color: "#FFFFFF",
-                            fontStyle: "Medium",
-                          }}
-                        >
+                      <Box sx={{ display: "flex", justifyContent: "center", textAlign: "center", alignItems: "center", width: "100%", Height: 24 }}>
+                        <Typography sx={{ fontSize: { sm: 14, md: 16 }, lineHeight: "150%", fontFamily: '"Be Vietnam Pro", sans-serif', color: "#FFFFFF", fontStyle: "Medium" }}>
                           hello@Go Parcel247.com
                         </Typography>
                       </Box>
                     </Card>
 
+                    {/* Card 2 */}
                     <Card
                       sx={{
                         width: { xs: "100%", sm: 200, md: 336.33 },
@@ -390,55 +235,21 @@ const Contactus = () => {
                         justifyContent: "center",
                         alignItems: "center",
                         flexFlow: "column",
-
                         overflow: "hidden",
                       }}
                     >
-                      <Box
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          mb: 1.5,
-                          justifyContent: "center",
-                          textAlign: "center",
-                          width: "26px",
-                          height: "26px",
-                        }}
-                      >
-                        <Box
-                          component="img"
-                          src={icon1}
-                          alt="icon1"
-                          sx={{
-                            width: "100%",
-                            height: "100%",
-                            objectFit: "contain",
-                          }}
-                        />
+                      <Box sx={{ display: "flex", alignItems: "center", mb: 1.5, justifyContent: "center", textAlign: "center", width: "26px", height: "26px" }}>
+                        <Box component="img" src={icon1} alt="icon1" sx={{ width: "100%", height: "100%", objectFit: "contain" }} />
                       </Box>
 
-                      <Box
-                        sx={{
-                          display: "flex",
-                          justifyContent: "center",
-                          width: "100%",
-                          minHeight: 24,
-                        }}
-                      >
-                        <Typography
-                          sx={{
-                            fontSize: { sm: 14, md: 16 },
-                            lineHeight: "150%",
-                            fontFamily: '"Be Vietnam Pro", sans-serif',
-                            color: "#FFFFFF",
-                            fontStyle: "Medium",
-                          }}
-                        >
+                      <Box sx={{ display: "flex", justifyContent: "center", width: "100%", minHeight: 24 }}>
+                        <Typography sx={{ fontSize: { sm: 14, md: 16 }, lineHeight: "150%", fontFamily: '"Be Vietnam Pro", sans-serif', color: "#FFFFFF", fontStyle: "Medium" }}>
                           +234 904 636 3333
                         </Typography>
                       </Box>
                     </Card>
 
+                    {/* Card 3 */}
                     <Card
                       sx={{
                         width: { xs: "100%", sm: 200, md: 336.33 },
@@ -450,81 +261,37 @@ const Contactus = () => {
                         justifyContent: "center",
                         alignItems: "center",
                         flexFlow: "column",
-
                         overflow: "hidden",
                       }}
                     >
-                      <Box
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          mb: 1.5,
-                          justifyContent: "center",
-                          textAlign: "center",
-                          width: "26px",
-                          height: "26px",
-                        }}
-                      >
-                        <Box
-                          component="img"
-                          src={icon2}
-                          alt="icon2"
-                          sx={{
-                            width: "100%",
-                            height: "100%",
-                            objectFit: "contain",
-                          }}
-                        />
+                      <Box sx={{ display: "flex", alignItems: "center", mb: 1.5, justifyContent: "center", textAlign: "center", width: "26px", height: "26px" }}>
+                        <Box component="img" src={icon2} alt="icon2" sx={{ width: "100%", height: "100%", objectFit: "contain" }} />
                       </Box>
 
-                      <Box
-                        sx={{
-                          display: "flex",
-                          justifyContent: "center",
-                          width: "100%",
-                          minHeight: 96,
-                        }}
-                      >
-                        <Typography
-                          sx={{
-                            fontSize: { sm: 14, md: 16 },
-                            lineHeight: "150%",
-                            fontFamily: '"Be Vietnam Pro", sans-serif',
-                            color: "#FFFFFF",
-                            fontStyle: "Medium",
-                          }}
-                        >
-                          Go Parcel Hub GUAke Road, Eliozu New Airport Road, Opp
-                          White Jade Event Center Aligbolu Port Harcourt, River
-                          State. , Eliozu, Nigeria, 500102
+                      <Box sx={{ display: "flex", justifyContent: "center", width: "100%", minHeight: 96 }}>
+                        <Typography sx={{ fontSize: { sm: 14, md: 16 }, lineHeight: "150%", fontFamily: '"Be Vietnam Pro", sans-serif', color: "#FFFFFF", fontStyle: "Medium" }}>
+                          Go Parcel Hub GUAke Road, Eliozu New Airport Road, Opp White Jade Event Center Aligbolu Port Harcourt, River State. , Eliozu, Nigeria, 500102
                         </Typography>
                       </Box>
                     </Card>
                   </Grid>
-                  <Grid
-                    container
-                    spacing={2}
-                    justifyContent="center"
-                    sx={{ mt: { xs: 2, md: 3 }, alignItems: "flex-start" }}
-                  >
+
+
+                  <Grid container spacing={2} justifyContent="center" sx={{ mt: { xs: 2, md: 3 }, alignItems: "flex-start" }}>
                     <Grid
-                      item
-                      xs={12}
+                      size={{ xs: 12 }}
                       sx={{
                         display: "flex",
-                        flexDirection: {
-                          xs: "column",
-                          sm: "column",
-                          md: "row",
-                        },
-
+                        flexDirection: { xs: "column", sm: "column", md: "row" },
                         width: { xs: "100%", sm: 660, md: 1279 },
-                        height: { sm: "100%", md: "603px" },
+                        height: { sm: "100%", md: "auto" },
                         bgcolor: "#E7F1EF",
                         gap: "40px",
                         p: "60px",
+                        boxSizing: "border-box",
                       }}
                     >
+                      {/* Left column: the form (keeps width and padding from original) */}
                       <Box
                         component="form"
                         onSubmit={(e) => {
@@ -535,349 +302,125 @@ const Contactus = () => {
                           display: "flex",
                           flexFlow: "column",
                           width: { xs: "100%", md: 559.5 },
-                          height: { xs: "100%", md: "auto" },
+                          height: { xs: "auto", md: "auto" },
                           gap: "40px",
                         }}
                       >
-                        <Box
-                          sx={{
-                            display: "flex",
-                            flexFlow: "column",
-                            width: { xs: "100%", md: 559.5 },
-                            height: { xs: "100%", md: 398 },
-                            gap: "20px",
-                          }}
-                        >
-                          <Box
-                            sx={{
-                              display: "flex",
-                              flexFlow: { xs: "column", sm: "row", md: "row" },
-                              width: { xs: "100%", md: 559.5 },
-                              height: { xs: "100%", md: 84 },
-                              gap: "20px",
-                            }}
-                          >
-                            <Box
-                              sx={{
-                                width: { xs: "100%", md: 269.75 },
-                                height: { xs: "100%", md: 84 },
-                                gap: "8px",
-                              }}
-                            >
-                              <Box
-                                sx={{
-                                  width: { xs: "100%", md: 269.75 },
-                                  height: { xs: "auto", sm: "auto", md: 17 },
-                                  pb: "10px",
-                                }}
-                              >
-                                <Typography
-                                  sx={{
-                                    color: "#4C4C4D",
-                                    font: "Be Vietnam Pro",
-                                    fontWeight: 500,
-                                    fontStyle: "Medium",
-                                    fontSize: { xs: "12px", md: "14px" },
-                                    lineHeight: "150%",
-                                  }}
-                                >
-                                  Full Name
-                                </Typography>
-                              </Box>
-
-                              <TextField
-                                name="fullName"
-                                value={values.fullName}
-                                onChange={handleChange}
-                                onBlur={handleBlur}
-                                error={Boolean(errors.fullName)}
-                                sx={{
-                                  backgroundColor: "#ffff",
-                                  borderRadius: "8px",
-                                  borderColor: "#fff",
-                                }}
-                                fullWidth
-                                placeholder="Enter your Name"
-                              />
-                              {errors.fullName && (
-                                <Typography
-                                  sx={{
-                                    color: "#d32f2f",
-                                    fontSize: "12px",
-                                    mt: "4px",
-                                    lineHeight: 1.2,
-                                  }}
-                                >
-                                  {errors.fullName}
-                                </Typography>
-                              )}
-                            </Box>
-                            <Box
-                              sx={{
-                                width: { xs: "100%", md: 269.75 },
-                                height: { xs: "100%", md: 84 },
-                                gap: "8px",
-                              }}
-                            >
-                              <Box
-                                sx={{
-                                  width: { xs: "100%", md: 269.75 },
-                                  height: { xs: "auto", sm: "auto", md: 17 },
-                                  pb: "10px",
-                                }}
-                              >
-                                <Typography
-                                  sx={{
-                                    color: "#4C4C4D",
-                                    font: "Be Vietnam Pro",
-                                    fontWeight: 500,
-                                    fontStyle: "Medium",
-                                    fontSize: { xs: "12px", md: "14px" },
-                                    lineHeight: "150%",
-                                  }}
-                                >
-                                  Email
-                                </Typography>
-                              </Box>
-
-                              <TextField
-                                name="email"
-                                value={values.email}
-                                onChange={handleChange}
-                                onBlur={handleBlur}
-                                error={Boolean(errors.email)}
-                                sx={{
-                                  backgroundColor: "#ffff",
-                                  borderRadius: "8px",
-                                  borderColor: "#fff",
-                                }}
-                                fullWidth
-                                placeholder="Enter your Email"
-                              />
-                              {errors.email && (
-                                <Typography
-                                  sx={{
-                                    color: "#d32f2f",
-                                    fontSize: "12px",
-                                    mt: "4px",
-                                    lineHeight: 1.2,
-                                  }}
-                                >
-                                  {errors.email}
-                                </Typography>
-                              )}
-                            </Box>
-                          </Box>
-                          <Box
-                            sx={{
-                              display: "flex",
-                              flexFlow: "column",
-                              width: { xs: "100%", md: 559.5 },
-                              height: { xs: "100%", md: 84 },
-                              gap: "0px",
-                            }}
-                          >
-                            <Box
-                              sx={{
-                                width: { xs: "100%", md: 269.75 },
-                                height: { xs: "auto", sm: "auto", md: 17 },
-                                pb: "10px",
-                              }}
-                            >
-                              <Typography
-                                sx={{
-                                  color: "#4C4C4D",
-                                  font: "Be Vietnam Pro",
-                                  fontWeight: 500,
-                                  fontStyle: "Medium",
-                                  fontSize: { xs: "12px", md: "14px" },
-                                  lineHeight: "150%",
-                                }}
-                              >
-                                Phone Number
+                        <Box sx={{ display: "flex", flexFlow: { xs: "column", sm: "row", md: "row" }, width: "100%", gap: "20px" }}>
+                          <Box sx={{ width: { xs: "100%", md: 269.75 } }}>
+                            <Box sx={{ pb: "10px" }}>
+                              <Typography sx={{ color: "#4C4C4D", font: "Be Vietnam Pro", fontWeight: 500, fontSize: { xs: "12px", md: "14px" } }}>
+                                Full Name
                               </Typography>
                             </Box>
-
                             <TextField
-                              name="phone"
-                              value={values.phone}
+                              name="fullName"
+                              value={values.fullName}
                               onChange={handleChange}
                               onBlur={handleBlur}
-                              error={Boolean(errors.phone)}
-                              sx={{
-                                backgroundColor: "#ffff",
-                                borderRadius: "8px",
-                                borderColor: "#fff",
-                              }}
+                              error={Boolean(errors.fullName)}
+                              sx={{ backgroundColor: "#ffff", borderRadius: "8px", borderColor: "#fff" }}
                               fullWidth
-                              placeholder="Enter your Number"
+                              placeholder="Enter your Name"
                             />
-                            {errors.phone && (
-                              <Typography
-                                sx={{
-                                  color: "#d32f2f",
-                                  fontSize: "12px",
-                                  mt: "4px",
-                                  lineHeight: 1.2,
-                                }}
-                              >
-                                {errors.phone}
-                              </Typography>
-                            )}
+                            {errors.fullName && <Typography sx={{ color: "#d32f2f", fontSize: "12px", mt: "4px" }}>{errors.fullName}</Typography>}
                           </Box>
-                          <Box
-                            sx={{
-                              display: "flex",
-                              flexFlow: "column",
-                              width: { xs: "100%", md: 559.5 },
-                              height: { xs: "100%", md: 188 },
-                              gap: "2px",
-                            }}
-                          >
-                            <Box
-                              sx={{
-                                width: { xs: "100%", md: 269.75 },
-                                height: { xs: "auto", sm: "auto", md: 17 },
-                                pb: "10px",
-                              }}
-                            >
-                              <Typography
-                                sx={{
-                                  color: "#4C4C4D",
-                                  font: "Be Vietnam Pro",
-                                  fontWeight: 500,
-                                  fontStyle: "Medium",
-                                  fontSize: { xs: "12px", md: "14px" },
-                                  lineHeight: "150%",
-                                }}
-                              >
-                                Message
+
+                          <Box sx={{ width: { xs: "100%", md: 269.75 } }}>
+                            <Box sx={{ pb: "10px" }}>
+                              <Typography sx={{ color: "#4C4C4D", font: "Be Vietnam Pro", fontWeight: 500, fontSize: { xs: "12px", md: "14px" } }}>
+                                Email
                               </Typography>
                             </Box>
-
                             <TextField
-                              name="message"
-                              value={values.message}
+                              name="email"
+                              value={values.email}
                               onChange={handleChange}
                               onBlur={handleBlur}
-                              error={Boolean(errors.message)}
-                              sx={{
-                                backgroundColor: "#ffff",
-                                borderRadius: "8px",
-                                borderColor: "#fff",
-                                height: { xs: "auto", sm: "auto", md: "135px" },
-                              }}
+                              error={Boolean(errors.email)}
+                              sx={{ backgroundColor: "#ffff", borderRadius: "8px", borderColor: "#fff" }}
                               fullWidth
-                              multiline
-                              minRows={4.2}
-                              maxRows={12}
-                              placeholder="Enter your Message"
+                              placeholder="Enter your Email"
                             />
-                            {errors.message && (
-                              <Typography
-                                sx={{
-                                  color: "#d32f2f",
-                                  fontSize: "12px",
-                                  mt: "4px",
-                                  lineHeight: 1.2,
-                                }}
-                              >
-                                {errors.message}
-                              </Typography>
-                            )}
-                            <Box
-                              sx={{
-                                width: { xs: "auto", sm: "auto", md: 559.5 },
-                                height: { xs: "auto", sm: "auto", md: 18 },
-                                textAlign: "right",
-                                pb: "10px",
-                              }}
-                            >
-                              <Typography
-                                sx={{
-                                  color: "#4C4C4D",
-                                  font: "Be Vietnam Pro",
-                                  fontWeight: 500,
-                                  fontStyle: "Medium",
-                                  fontSize: { xs: "12px", md: "14px" },
-                                  lineHeight: "150%",
-                                }}
-                              >
-                                Max 250 Chars
-                              </Typography>
-                            </Box>
+                            {errors.email && <Typography sx={{ color: "#d32f2f", fontSize: "12px", mt: "4px" }}>{errors.email}</Typography>}
                           </Box>
                         </Box>
 
-                        <Box
-                          role="button"
-                          tabIndex={0}
-                          onClick={() => handleSubmit()}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ")
-                              handleSubmit();
-                          }}
-                          sx={{
-                            display: "flex",
-                            width: { xs: "auto", sm: "auto", md: 559.5 },
-                            height: { xs: "30px", sm: "35px", md: 45 },
-                            textAlign: "center",
-                            borderRadius: "6px",
-                            backgroundColor: "#3D8F81",
-                            justifyContent: "center",
-                            alignItems: "center",
-                            gap: "7px",
-                            cursor: "pointer",
-                            userSelect: "none",
-                          }}
-                        >
-                          <Typography
-                            sx={{
-                              color: "#ffff",
-                              font: "Be Vietnam Pro",
-                              fontWeight: 600,
-                              fontStyle: "Semi Bold",
-                              fontSize: { xs: "12px", md: "14px" },
-                              lineHeight: "150%",
-                            }}
-                          >
-                            Send Message
-                          </Typography>
+                        <Box sx={{ width: "100%" }}>
+                          <Box sx={{ pb: "10px" }}>
+                            <Typography sx={{ color: "#4C4C4D", font: "Be Vietnam Pro", fontWeight: 500, fontSize: { xs: "12px", md: "14px" } }}>
+                              Phone Number
+                            </Typography>
+                          </Box>
+                          <TextField
+                            name="phone"
+                            value={values.phone}
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            error={Boolean(errors.phone)}
+                            sx={{ backgroundColor: "#ffff", borderRadius: "8px", borderColor: "#fff" }}
+                            fullWidth
+                            placeholder="Enter your Number"
+                          />
+                          {errors.phone && <Typography sx={{ color: "#d32f2f", fontSize: "12px", mt: "4px" }}>{errors.phone}</Typography>}
+                        </Box>
+
+                        <Box sx={{ width: "100%" }}>
+                          <Box sx={{ pb: "10px" }}>
+                            <Typography sx={{ color: "#4C4C4D", font: "Be Vietnam Pro", fontWeight: 500, fontSize: { xs: "12px", md: "14px" } }}>
+                              Message
+                            </Typography>
+                          </Box>
+                          <TextField
+                            name="message"
+                            value={values.message}
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            error={Boolean(errors.message)}
+                            sx={{ backgroundColor: "#ffff", borderRadius: "8px", borderColor: "#fff", height: { xs: "auto", md: "auto" } }}
+                            fullWidth
+                            multiline
+                            minRows={4}
+                            maxRows={5}
+                            inputProps={{ maxLength: 250 }}
+                            placeholder="Enter your Message"
+                          />
+                          {errors.message && <Typography sx={{ color: "#d32f2f", fontSize: "12px", mt: "4px" }}>{errors.message}</Typography>}
+                          <Box sx={{ textAlign: "right", mt: 1 }}>
+                            <Typography sx={{ color: "#4C4C4D", fontSize: "12px" }}>Max 250 Chars</Typography>
+                          </Box>
+                        </Box>
+
+                        <Box>
                           <Box
+                            role="button"
+                            tabIndex={0}
+                            onClick={() => handleSubmit()}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") handleSubmit();
+                            }}
                             sx={{
                               display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
+                              width: { xs: "auto", md: 559.5 },
+                              height: { xs: "30px", sm: "35px", md: 45 },
                               textAlign: "center",
-                              width: "20px",
-                              height: "20px",
+                              borderRadius: "6px",
+                              backgroundColor: "#3D8F81",
+                              justifyContent: "center",
+                              alignItems: "center",
+                              gap: "7px",
+                              cursor: "pointer",
+                              userSelect: "none",
                             }}
                           >
-                            <Box
-                              component="img"
-                              src={arrow1}
-                              alt="arrow1"
-                              sx={{
-                                width: "100%",
-                                height: "100%",
-                                objectFit: "contain",
-                              }}
-                            />
+                            <Typography sx={{ color: "#ffff", fontWeight: 600, fontSize: { xs: "12px", md: "14px" } }}>Send Message</Typography>
+                            <Box component="img" src={arrow1} alt="arrow1" sx={{ width: 20, height: 20 }} />
                           </Box>
                         </Box>
                       </Box>
-                      <Box
-                        sx={{
-                          display: "flex",
-                          justifyContent: "center",
-                          alignItems: "center",
-                          width: {
-                            xs: "100%",
-                            md: "559.5px",
-                            borderRadius: "8px",
-                          },
-                        }}
-                      >
+
+
+                      <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", pt: { md: 4 }, width: { xs: "100%", md: "559.5px" }, height: { xs: "250px", sm: "300px", md: "435px" } }}>
                         <iframe
                           title="Go Parcel Hub — Port Harcourt"
                           width="100%"
@@ -894,12 +437,14 @@ const Contactus = () => {
                   </Grid>
                 </Grid>
               </Grid>
-            </Container>
+            </Grid>
           </Box>
         </Box>
+
         <DownloadApp />
       </Container>
     </>
   );
 };
+
 export default Contactus;

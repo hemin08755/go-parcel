@@ -22,17 +22,11 @@ import CloseIcon from "@mui/icons-material/Close";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import IconButtonMui from "@mui/material/IconButton";
-import SignUp from "../pages/SignUp.jsx";
 
 
-// same image as register dialog
 import profileImg from "../assets/logo/logo5.png";
 
 export default function Login({ open, onClose, onSignupClick }) {
-
-
-
-
   const [values, setValues] = useState({
     email: "",
     password: "",
@@ -54,10 +48,9 @@ export default function Login({ open, onClose, onSignupClick }) {
 
   const initialValues = { email: "", password: "" };
 
-  // Reset form when dialog closes
   useEffect(() => {
     if (!open) {
-      setValues(initialValues);
+
       setErrors({});
       setShowPassword(false);
       setLoading(false);
@@ -84,7 +77,6 @@ export default function Login({ open, onClose, onSignupClick }) {
       setErrors({});
       setLoading(true);
 
-      // 🔹 API call (replace with your real login endpoint)
       const response = await axios.post(
         "https://jsonplaceholder.typicode.com/posts",
         values
@@ -92,8 +84,6 @@ export default function Login({ open, onClose, onSignupClick }) {
 
       console.log("Login Response:", response.data);
       setResponseMsg("Login successful ✅");
-
-      // reset fields after successful login
       setValues(initialValues);
 
       setTimeout(() => {
@@ -134,8 +124,9 @@ export default function Login({ open, onClose, onSignupClick }) {
         },
       }}
     >
+      {/* FIX: Do not wrap the title in an extra Typography heading */}
       <DialogTitle sx={{ m: 0, p: 2 }}>
-        <Typography variant="h6">Login</Typography>
+        Login
         <IconButtonMui
           aria-label="close"
           onClick={onClose}
@@ -161,7 +152,6 @@ export default function Login({ open, onClose, onSignupClick }) {
             pt: 1,
           }}
         >
-          {/* Avatar same as Register */}
           <Stack spacing={1} alignItems="center" sx={{ mb: 0 }}>
             <Avatar
               alt="Profile"
@@ -170,7 +160,6 @@ export default function Login({ open, onClose, onSignupClick }) {
             />
           </Stack>
 
-          {/* Email */}
           <TextField
             label="Email"
             name="email"
@@ -182,7 +171,6 @@ export default function Login({ open, onClose, onSignupClick }) {
             helperText={errors.email || ""}
           />
 
-          {/* Password */}
           <FormControl
             variant="outlined"
             fullWidth
@@ -216,7 +204,6 @@ export default function Login({ open, onClose, onSignupClick }) {
             )}
           </FormControl>
 
-          {/* Response message */}
           {responseMsg && (
             <Typography
               variant="body2"
@@ -230,7 +217,6 @@ export default function Login({ open, onClose, onSignupClick }) {
             </Typography>
           )}
 
-          {/* Submit button - same styles as Register */}
           <Button
             type="submit"
             variant="contained"
@@ -258,7 +244,6 @@ export default function Login({ open, onClose, onSignupClick }) {
           </Typography>
         </Box>
       </DialogContent>
-
     </Dialog>
   );
 }

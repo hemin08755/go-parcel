@@ -4,38 +4,38 @@ import {
   Button,
   Container,
   Typography,
-  Grid,
-  Card, CardContent, CardMedia
+  Card,
+  CardContent,
+  CardMedia,
 } from "@mui/material";
+import Grid from "@mui/material/Grid";
 import img from "../assets/logo/img.png";
 import courier from "../assets/logo/logo2.png";
 import deliveryImg from "../assets/logo/team.jpg";
 import abstract from "../assets/logo/Abstract.png";
 import DownloadApp from "../components/DownloadApp";
 
-
 export default function BecomeCourier() {
   return (
     <>
       {/* This Grid item will sit inside a parent Grid container */}
-      <Grid item xs={12} md={6}>
+      <Grid size={{ xs: 12, md: 6 }}>
         <Box
           sx={{
             position: "relative",
             width: "100%",
-            minHeight: {                  // responsive height
-              xs: 250,   // mobile
-              sm: 350,   // tablets
-              md: 450,   // small laptops
-              lg: 550,   // large screens
-              xl: 650,   // extra large screens
+            minHeight: {
+              xs: 250,
+              sm: 350,
+              md: 450,
+              lg: 550,
+              xl: 650,
             },
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             overflow: "hidden",
             pt: { xs: "20px", md: "0" },
-
           }}
         >
           {/* Abstract background image */}
@@ -50,13 +50,13 @@ export default function BecomeCourier() {
               objectFit: "cover",
               backgroundRepeat: "no-repeat",
               backgroundPosition: "center",
-              width: "100%",                // full responsive width
-              minHeight: {                  // responsive height
-                xs: 250,   // mobile
-                sm: 350,   // tablets
-                md: 450,   // small laptops
-                lg: 550,   // large screens
-                xl: 650,   // extra large screens
+              width: "100%",
+              minHeight: {
+                xs: 250,
+                sm: 350,
+                md: 450,
+                lg: 550,
+                xl: 650,
               },
             }}
           />
@@ -70,7 +70,13 @@ export default function BecomeCourier() {
               position: "absolute",
               right: { xs: "0", md: "40px", xl: "600px" },
               bottom: "0",
-              width: { xs: "115px", sm: "220px", md: "280px", lg: "350px", xl: "450px" },
+              width: {
+                xs: "115px",
+                sm: "220px",
+                md: "280px",
+                lg: "350px",
+                xl: "450px",
+              },
               height: "auto",
               zIndex: 1,
             }}
@@ -88,7 +94,7 @@ export default function BecomeCourier() {
             {/* Proper Grid for text + button */}
             <Grid container spacing={2}>
               {/* Heading */}
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography
                   sx={{
                     textAlign: "left",
@@ -105,7 +111,7 @@ export default function BecomeCourier() {
               </Grid>
 
               {/* Paragraph */}
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography
                   sx={{
                     textAlign: "left",
@@ -125,12 +131,11 @@ export default function BecomeCourier() {
               </Grid>
 
               {/* Button */}
-
               <Box
                 sx={{
                   display: "flex",
                   width: "100%",
-                  justifyContent: "flex-start",   // <-- forces left
+                  justifyContent: "flex-start",
                   pt: { xs: 0, md: 0 },
                 }}
               >
@@ -152,8 +157,6 @@ export default function BecomeCourier() {
                   Become a Go Parcel driver
                 </Button>
               </Box>
-
-
             </Grid>
           </Container>
         </Box>
@@ -162,8 +165,20 @@ export default function BecomeCourier() {
       <Grid
         container
         sx={{
-          width: { xs: "94%", sm: "92%", md: "95%", lg: "1280px", xl: "1700px" },
-          height: { xs: "auto", sm: "auto", md: "765px", lg: "765px", xl: "765px" },
+          width: {
+            xs: "94%",
+            sm: "92%",
+            md: "95%",
+            lg: "1280px",
+            xl: "1700px",
+          },
+          height: {
+            xs: "auto",
+            sm: "auto",
+            md: "765px",
+            lg: "765px",
+            xl: "765px",
+          },
           gap: "20px",
           pt: "100px",
           pb: "20%",
@@ -174,7 +189,13 @@ export default function BecomeCourier() {
         {/* TOP STRIP */}
         <Box
           sx={{
-            width: { xs: "100%", sm: "92%", md: "1280px", lg: "1280px", xl: "1700px" },
+            width: {
+              xs: "100%",
+              sm: "92%",
+              md: "1280px",
+              lg: "1280px",
+              xl: "1700px",
+            },
             borderRadius: "10px",
             p: { xs: "20px", sm: "24px", md: "50px" },
             bgcolor: "#E7F1EF",
@@ -190,39 +211,60 @@ export default function BecomeCourier() {
             sx={{
               fontFamily: "Be Vietnam Pro, sans-serif",
               fontWeight: 500,
-              width: { xs: "100%", sm: "100%", md: "80%", lg: "88%", xl: "100%" },
+              width: {
+                xs: "100%",
+                sm: "100%",
+                md: "80%",
+                lg: "88%",
+                xl: "100%",
+              },
               fontSize: { xs: "14px", sm: "16px", md: "18px" },
               lineHeight: "150%",
               color: "#333333",
             }}
           >
-            Welcome to the Courier Hub of Go Parcel, the leading name in intelligent logistics solutions across Nigeria. When our customers need their parcel to go, they choose Go Parcel.
+            Welcome to the Courier Hub of Go Parcel, the leading name in
+            intelligent logistics solutions across Nigeria. When our customers
+            need their parcel to go, they choose Go Parcel.
           </Typography>
         </Box>
 
         {/* SINGLE GRID that contains LEFT & RIGHT */}
         <Grid
           container
-          item
-          xs={12}
           sx={{
             width: "100%",
             alignItems: "stretch",
             gap: { xs: 2, md: 3 },
             flexWrap: { xs: "wrap", md: "nowrap", sm: "nowrap" },
-            justifyContent: { xs: "center", lg: "space-between", sm: "center" },
+            justifyContent: {
+              xs: "center",
+              lg: "space-between",
+              sm: "center",
+            },
           }}
         >
           {/* LEFT — Image (md:7 / xs:12) */}
-          <Grid item xs={12} md={7}>
+          <Grid size={{ xs: 12, md: 6, lg: 6 }}>
             <Box
               sx={{
                 borderRadius: "16px",
-                p: { xs: "10px", sm: "14px", md: "18px", lg: "20px", xl: "20px" },
+                p: {
+                  xs: "10px",
+                  sm: "14px",
+                  md: "18px",
+                  lg: "20px",
+                  xl: "20px",
+                },
                 background: "#6DA2A1",
-                width: "100%",
-                // constrain max width on very large screens so card doesn't grow too wide
-                maxWidth: { xs: "285px", sm: "340px", md: "460px", lg: "590px", xl: "1200px" },
+
+                maxWidth: {
+                  xs: "285px",
+                  sm: "340px",
+                  md: "460px",
+                  lg: "590px",
+                  xl: "1200px",
+                },
               }}
             >
               <Card
@@ -231,11 +273,10 @@ export default function BecomeCourier() {
                   borderRadius: 0,
                   overflow: "hidden",
                   position: "relative",
-
                   height: {
-                    xs: 220,   // mobile
-                    sm: "365px",   // tablets
-                    md: "331px",   // desktop
+                    xs: 220,
+                    sm: "365px",
+                    md: "331px",
                     lg: "331px",
                     xl: "440px",
                   },
@@ -263,25 +304,39 @@ export default function BecomeCourier() {
                     pointerEvents: "none",
                   }}
                 />
-
               </Card>
             </Box>
           </Grid>
 
           {/* RIGHT — Info Card (md:5 / xs:12) */}
-          <Grid item xs={12} md={5}>
+          <Grid
+            size={{ xs: 12, md: 6, lg: 6 }}
+            sx={{
+              display: "flex",
+            }}
+          >
             <Card
               elevation={0}
               sx={{
                 bgcolor: "#E7F1EF",
                 borderRadius: "10px",
-                width: "100%",
-                maxWidth: { md: "460px", lg: "630px", xl: "800px", sm: "340px" },
+
+                maxWidth: {
+                  md: "460px",
+                  lg: "630px",
+                  xl: "800px",
+                  sm: "340px",
+                },
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
-                // Ensure the card height matches the left image on md+ screens
-                minHeight: { xs: "auto", md: "300px", lg: "371px", xl: "480px", sm: "280px" },
+                minHeight: {
+                  xs: "auto",
+                  md: "300px",
+                  lg: "371px",
+                  xl: "480px",
+                  sm: "280px",
+                },
                 p: 0,
               }}
             >
@@ -304,7 +359,11 @@ export default function BecomeCourier() {
                     lineHeight: 1.7,
                   }}
                 >
-                  If you’re as committed as we are to ensuring packages are delivered on time every time, we want you on our team! Sign up today and join our team of dedicated couriers who are changing the game in logistics. When you need your job to go, choose Go Parcel.
+                  If you’re as committed as we are to ensuring packages are
+                  delivered on time every time, we want you on our team! Sign up
+                  today and join our team of dedicated couriers who are changing
+                  the game in logistics. When you need your job to go, choose Go
+                  Parcel.
                 </Typography>
               </CardContent>
 
@@ -331,7 +390,7 @@ export default function BecomeCourier() {
 
       {/* Become a courier */}
 
-      <Grid item xs={12} md={6}>
+      <Grid size={{ xs: 12, md: 6 }}>
         <Box
           sx={{
             position: "relative",
@@ -342,10 +401,9 @@ export default function BecomeCourier() {
             alignItems: "center",
             justifyContent: "center",
             overflow: "hidden",
-            pt: { xs: "20px", md: "0" }
+            pt: { xs: "20px", md: "0" },
           }}
         >
-
           <Box
             component="img"
             src={abstract}
@@ -409,14 +467,20 @@ export default function BecomeCourier() {
                 fontSize: { xs: "10px", md: "18px" },
                 lineHeight: "150%",
                 color: "#F7F7F7",
-                maxWidth: { md: "690px", lg: "950px", xl: "800px", sm: "500px" }
+                maxWidth: {
+                  md: "690px",
+                  lg: "950px",
+                  xl: "800px",
+                  sm: "500px",
+                },
               }}
             >
-              We are continually expanding and looking to partner with dedicated delivery drivers.
-              Be a part of a team that values your commitment and hard work while providing you
-              with opportunities to grow professionally.
+              We are continually expanding and looking to partner with dedicated
+              delivery drivers. Be a part of a team that values your commitment
+              and hard work while providing you with opportunities to grow
+              professionally.
             </Typography>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <Button
                 sx={{
                   display: "flex",
@@ -453,7 +517,6 @@ export default function BecomeCourier() {
 
       {/* FEATURES */}
 
-
       <Grid
         container
         sx={{
@@ -465,17 +528,14 @@ export default function BecomeCourier() {
         }}
       >
         <Grid container spacing={{ xs: 2, sm: 3, md: 4 }} alignItems="stretch">
+
           {/* CARD 1 & 2 */}
 
           <Grid
-            item
-            xs={12}
-            sm={6}
-            md={6}
-            lg={6}
+            size={{ xs: 12, sm: 12, md: 12, lg: 12 }}
             sx={{
               display: "flex",
-              flexDirection: { xs: "column", lg: "row" },
+              flexDirection: { xs: "column", lg: "row", md: "row", sm: "row" },
               gap: { xs: 2, sm: 3, lg: 3.5 },
               alignItems: "stretch",
               justifyContent: { xs: "center", lg: "space-between" },
@@ -490,17 +550,37 @@ export default function BecomeCourier() {
                 bgcolor: "#ffffff",
                 display: "flex",
                 flexDirection: "column",
-                height: { xs: "auto", sm: 220, md: 220, lg: 234, xl: 240 },
+                height: { xs: "auto", sm: 270, md: 270, lg: 234, xl: 240 },
                 width: "100%",
                 boxSizing: "border-box",
               }}
             >
               <CardContent sx={{ flex: 1, p: { xs: 2, sm: 3, md: 4 } }}>
-                <Typography sx={{ fontFamily: '"Be Vietnam Pro", sans-serif', fontWeight: 600, fontSize: { xs: "1rem", md: "1.125rem" }, color: "#262626", mb: 1.5 }}>
+                <Typography
+                  sx={{
+                    fontFamily: '"Be Vietnam Pro", sans-serif',
+                    fontWeight: 600,
+                    fontSize: { xs: "1rem", md: "1.125rem" },
+                    color: "#262626",
+                    mb: 1.5,
+                  }}
+                >
                   Craft Your Own Schedule
                 </Typography>
-                <Typography sx={{ fontFamily: '"Be Vietnam Pro", sans-serif', fontSize: { xs: ".85rem", md: ".95rem" }, color: "#4C4C4D", lineHeight: 1.7 }}>
-                  Our cutting-edge app is designed to facilitate flexible delivery operations across Nigeria. As a Go Parcel courier, you can work according to your schedule. You can enjoy the freedom of choosing your own working hours and connect directly with customers through our app to ensure safe, secure delivery of their goods.
+                <Typography
+                  sx={{
+                    fontFamily: '"Be Vietnam Pro", sans-serif',
+                    fontSize: { xs: ".85rem", md: ".95rem" },
+                    color: "#4C4C4D",
+                    lineHeight: 1.7,
+                  }}
+                >
+                  Our cutting-edge app is designed to facilitate flexible
+                  delivery operations across Nigeria. As a Go Parcel courier,
+                  you can work according to your schedule. You can enjoy the
+                  freedom of choosing your own working hours and connect
+                  directly with customers through our app to ensure safe, secure
+                  delivery of their goods.
                 </Typography>
               </CardContent>
             </Card>
@@ -513,17 +593,35 @@ export default function BecomeCourier() {
                 bgcolor: "#ffffff",
                 display: "flex",
                 flexDirection: "column",
-                height: { xs: "auto", sm: 220, md: 220, lg: 234, xl: 240 },
+                height: { xs: "auto", sm: 270, md: 270, lg: 234, xl: 240 },
                 width: "100%",
                 boxSizing: "border-box",
               }}
             >
               <CardContent sx={{ flex: 1, p: { xs: 2, sm: 3, md: 4 } }}>
-                <Typography sx={{ fontFamily: '"Be Vietnam Pro", sans-serif', fontWeight: 600, fontSize: { xs: "1rem", md: "1.125rem" }, color: "#262626", mb: 1.5 }}>
+                <Typography
+                  sx={{
+                    fontFamily: '"Be Vietnam Pro", sans-serif',
+                    fontWeight: 600,
+                    fontSize: { xs: "1rem", md: "1.125rem" },
+                    color: "#262626",
+                    mb: 1.5,
+                  }}
+                >
                   Pickup and Delivery – The Way You Prefer
                 </Typography>
-                <Typography sx={{ fontFamily: '"Be Vietnam Pro", sans-serif', fontSize: { xs: ".85rem", md: ".95rem" }, color: "#4C4C4D", lineHeight: 1.7 }}>
-                  We understand the value of convenience. With Go Parcel, you can choose to collect parcels directly from customers’ doorsteps or from our Parcel Hub. Our systems are designed to make your delivery routes as efficient as possible.
+                <Typography
+                  sx={{
+                    fontFamily: '"Be Vietnam Pro", sans-serif',
+                    fontSize: { xs: ".85rem", md: ".95rem" },
+                    color: "#4C4C4D",
+                    lineHeight: 1.7,
+                  }}
+                >
+                  We understand the value of convenience. With Go Parcel, you
+                  can choose to collect parcels directly from customers’
+                  doorsteps or from our Parcel Hub. Our systems are designed to
+                  make your delivery routes as efficient as possible.
                 </Typography>
               </CardContent>
             </Card>
@@ -532,14 +630,10 @@ export default function BecomeCourier() {
           {/* CARD 3 & 4 */}
 
           <Grid
-            item
-            xs={12}
-            sm={6}
-            md={6}
-            lg={6}
+            size={{ xs: 12, sm: 12, md: 12, lg: 12 }}
             sx={{
               display: "flex",
-              flexDirection: { xs: "column", lg: "row" },
+              flexDirection: { xs: "column", lg: "row", md: "row", sm: "row" },
               gap: { xs: 2, sm: 3, lg: 3.5 },
               alignItems: "stretch",
               justifyContent: { xs: "center", lg: "space-between" },
@@ -554,17 +648,35 @@ export default function BecomeCourier() {
                 bgcolor: "#ffffff",
                 display: "flex",
                 flexDirection: "column",
-                height: { xs: "auto", sm: 220, md: 220, lg: 234, xl: 240 },
+                height: { xs: "auto", sm: 270, md: 270, lg: 234, xl: 240 },
                 width: "100%",
                 boxSizing: "border-box",
               }}
             >
               <CardContent sx={{ flex: 1, p: { xs: 2, sm: 3, md: 4 } }}>
-                <Typography sx={{ fontFamily: '"Be Vietnam Pro", sans-serif', fontWeight: 600, fontSize: { xs: "1rem", md: "1.125rem" }, color: "#262626", mb: 1.5 }}>
+                <Typography
+                  sx={{
+                    fontFamily: '"Be Vietnam Pro", sans-serif',
+                    fontWeight: 600,
+                    fontSize: { xs: "1rem", md: "1.125rem" },
+                    color: "#262626",
+                    mb: 1.5,
+                  }}
+                >
                   Grow Your Earnings with Us
                 </Typography>
-                <Typography sx={{ fontFamily: '"Be Vietnam Pro", sans-serif', fontSize: { xs: ".85rem", md: ".95rem" }, color: "#4C4C4D", lineHeight: 1.7 }}>
-                  At Go Parcel, we believe in rewarding your hard work and dedication. Join us and experience a better way to earn with our competitive pay model that includes incentives for on-time delivery and customer satisfaction.
+                <Typography
+                  sx={{
+                    fontFamily: '"Be Vietnam Pro", sans-serif',
+                    fontSize: { xs: ".85rem", md: ".95rem" },
+                    color: "#4C4C4D",
+                    lineHeight: 1.7,
+                  }}
+                >
+                  At Go Parcel, we believe in rewarding your hard work and
+                  dedication. Join us and experience a better way to earn with
+                  our competitive pay model that includes incentives for on-time
+                  delivery and customer satisfaction.
                 </Typography>
               </CardContent>
             </Card>
@@ -577,17 +689,36 @@ export default function BecomeCourier() {
                 bgcolor: "#ffffff",
                 display: "flex",
                 flexDirection: "column",
-                height: { xs: "auto", sm: 220, md: 220, lg: 234, xl: 240 },
+                height: { xs: "auto", sm: 270, md: 270, lg: 234, xl: 240 },
                 width: "100%",
                 boxSizing: "border-box",
               }}
             >
               <CardContent sx={{ flex: 1, p: { xs: 2, sm: 3, md: 4 } }}>
-                <Typography sx={{ fontFamily: '"Be Vietnam Pro", sans-serif', fontWeight: 600, fontSize: { xs: "1rem", md: "1.125rem" }, color: "#262626", mb: 1.5 }}>
+                <Typography
+                  sx={{
+                    fontFamily: '"Be Vietnam Pro", sans-serif',
+                    fontWeight: 600,
+                    fontSize: { xs: "1rem", md: "1.125rem" },
+                    color: "#262626",
+                    mb: 1.5,
+                  }}
+                >
                   Join Our Courier Team
                 </Typography>
-                <Typography sx={{ fontFamily: '"Be Vietnam Pro", sans-serif', fontSize: { xs: ".85rem", md: ".95rem" }, color: "#4C4C4D", lineHeight: 1.7 }}>
-                  Our couriers are the backbone of our commitment to reliable, on-time delivery. As a Go Parcel courier, you don't just perform deliveries - you make a real difference by helping local retailers, SMEs, e-commerce companies, and individuals meet their logistical needs easily and effectively.
+                <Typography
+                  sx={{
+                    fontFamily: '"Be Vietnam Pro", sans-serif',
+                    fontSize: { xs: ".85rem", md: ".95rem" },
+                    color: "#4C4C4D",
+                    lineHeight: 1.7,
+                  }}
+                >
+                  Our couriers are the backbone of our commitment to reliable,
+                  on-time delivery. As a Go Parcel courier, you don't just
+                  perform deliveries - you make a real difference by helping
+                  local retailers, SMEs, e-commerce companies, and individuals
+                  meet their logistical needs easily and effectively.
                 </Typography>
               </CardContent>
             </Card>

@@ -8,14 +8,14 @@ import link from "../assets/logo/in.png";
 import mail from "../assets/logo/mail.png";
 import call from "../assets/logo/call.png";
 import location from "../assets/logo/location.png";
-import msg from "../assets/logo/msg.png"
+import msg from "../assets/logo/msg.png";
 import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
     <Box
       sx={{
-        width: { xs: "100%", sm: '100%', md: 'auto' },
+        width: { xs: "100%", sm: "100%", md: "auto" },
         bgcolor: "#0C7362",
         position: "relative",
         overflowX: "hidden",
@@ -23,25 +23,22 @@ export default function Footer() {
       }}
     >
       <Container
-
         sx={{
           pt: { xs: 3, md: 6 },
           pb: { xs: 3, md: 4 },
           px: { xs: 2, md: 0 },
-          width: { md: '950px', lg: '1280px' }
+          width: { md: "950px", lg: "1280px" },
         }}
       >
-
         <Grid
           container
           spacing={{ xs: 3, md: 5 }}
           alignItems="flex-start"
           justifyContent="space-between"
         >
-
-          <Grid item xs={12} md={4}>
+          {/* Left column: logo + contacts */}
+          <Grid size={{ xs: 12, md: 4 }}>
             <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
-
               <Box
                 component="img"
                 src={logo6}
@@ -54,9 +51,8 @@ export default function Footer() {
                 }}
               />
 
-
               <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-
+                {/* email */}
                 <Box
                   sx={{
                     display: "flex",
@@ -87,7 +83,7 @@ export default function Footer() {
                   </Typography>
                 </Box>
 
-
+                {/* phone */}
                 <Box
                   sx={{
                     display: "flex",
@@ -117,7 +113,7 @@ export default function Footer() {
                   </Typography>
                 </Box>
 
-
+                {/* location */}
                 <Box
                   sx={{
                     display: "flex",
@@ -131,7 +127,7 @@ export default function Footer() {
                     src={location}
                     sx={{
                       width: { xs: 11, md: 12, lg: "13.75px" },
-                      height: { xs: 14, md: 15, lg: "16.873794555664062px" },
+                      height: { xs: 14, md: 15, lg: "16.87px" },
                     }}
                   />
                   <Typography
@@ -150,15 +146,15 @@ export default function Footer() {
             </Box>
           </Grid>
 
-
-          <Grid item xs={12} md={8}>
+          {/* Right side columns */}
+          <Grid size={{ xs: 12, md: 8 }}>
             <Grid
               container
               spacing={{ xs: 5, md: 5, lg: 8, sm: 3 }}
               justifyContent={{ xs: "center", lg: "flex-end" }}
             >
-
-              <Grid item xs={6} md={4}>
+              {/* Column 1 */}
+              <Grid size={{ xs: 6, md: 4 }}>
                 <Box
                   sx={{
                     display: "flex",
@@ -170,7 +166,9 @@ export default function Footer() {
                   <Typography
                     component={Link}
                     to="/about"
-                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                    onClick={() =>
+                      window.scrollTo({ top: 0, behavior: "smooth" })
+                    }
                     sx={{
                       font: "Be Vietnam Pro",
                       textDecoration: "none",
@@ -207,8 +205,8 @@ export default function Footer() {
                 </Box>
               </Grid>
 
-
-              <Grid item xs={6} md={4}>
+              {/* Column 2 */}
+              <Grid size={{ xs: 6, md: 4 }}>
                 <Box
                   sx={{
                     display: "flex",
@@ -242,8 +240,8 @@ export default function Footer() {
                 </Box>
               </Grid>
 
-
-              <Grid item xs={12} md={4}>
+              {/* Column 3: social */}
+              <Grid size={{ xs: 12, md: 4 }}>
                 <Box
                   sx={{
                     display: "flex",
@@ -313,38 +311,43 @@ export default function Footer() {
           </Grid>
         </Grid>
 
-
         <Box sx={{ pt: { xs: 3, md: 4 } }}>
           <Divider
             sx={{
               borderColor: "#F1FDB7",
               opacity: 1,
-              width: { xs: "auto", sm: 700, md: 930, lg: 1200 }
+              width: { xs: "auto", sm: 700, md: 930, lg: 1200 },
             }}
           />
         </Box>
+
         <Box
           component="img"
           src={msg}
           alt="Msg"
           sx={{
-            width: { xs: "40px", sm: "60px", lg: "80px", md: '70px' },
+            width: { xs: "40px", sm: "60px", lg: "80px", md: "70px" },
             height: "auto",
             position: "absolute",
             right: { lg: 65, xs: 10, sm: 10, md: 20, xl: 650 },
-            bottom: { lg: 60, xs: 70, sm: 45, md: 60 }
+            bottom: { lg: 60, xs: 70, sm: 45, md: 60 },
           }}
         />
 
-
+        {/* Bottom bar */}
         <Grid
           container
           alignItems="center"
-          justifyContent={{ xs: "center", md: "space-between", sm: 'space-between', lg: 'space-between' }}
+          justifyContent={{
+            xs: "center",
+            md: "space-between",
+            sm: "space-between",
+            lg: "space-between",
+          }}
           sx={{ pt: { xs: 1.5, md: 2.5 } }}
           rowSpacing={{ xs: 1, md: 0 }}
         >
-          <Grid item xs={12} md="auto">
+          <Grid size={{ xs: 12, md: "auto" }}>
             <Typography
               sx={{
                 font: "Be Vietnam Pro",
@@ -359,7 +362,7 @@ export default function Footer() {
             </Typography>
           </Grid>
 
-          <Grid item xs={12} md="auto">
+          <Grid size={{ xs: 12, md: "auto" }}>
             <Box
               sx={{
                 display: "flex",

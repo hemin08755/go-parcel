@@ -1,19 +1,13 @@
 import React from "react";
-import {
-  Box,
-  Button,
-  Container,
-  Typography,
-  Grid
-} from "@mui/material";
+import { Box, Button, Container, Typography } from "@mui/material";
+import Grid from "@mui/material/Grid";
 
-import delivery from "../../assets/images/Container.png";
 import box from "../../assets/logo/logo3.png";
 import flag from "../../assets/logo/flag.png";
 import bg from "../../assets/images/bg.png";
-import logo4 from "../../assets/logo/logo4.png"
-import abstract from "../../assets/images/abstract.png"
-import bmw from "../../assets/video/bmw.mp4"
+import logo4 from "../../assets/logo/logo4.png";
+import abstract from "../../assets/images/abstract.png";
+import bmw from "../../assets/video/bmw.mp4";
 
 const HeroSection = () => {
   return (
@@ -25,7 +19,6 @@ const HeroSection = () => {
           width: { xs: "100%", md: "100%", sm: "100%", lg: "100%" },
           height: "auto",
           pt: { xs: "50px", md: "100px" },
-
           backgroundImage: `
     linear-gradient(360deg, #FAFDF2 0%, rgba(250, 253, 242, 0) 100%),
     url(${bg})
@@ -35,7 +28,6 @@ const HeroSection = () => {
           backgroundPosition: "center",
         }}
       >
-
         <Container
           sx={{
             display: "flex",
@@ -45,9 +37,9 @@ const HeroSection = () => {
           <Box
             sx={{
               display: "flex",
-              justifyContent: 'center',
-              alignItems: 'center',
-              pb: "50px"
+              justifyContent: "center",
+              alignItems: "center",
+              pb: "50px",
             }}
           >
             <Box
@@ -55,12 +47,12 @@ const HeroSection = () => {
               src={abstract}
               alt="abstract"
               sx={{
-                display: { xs: 'none', md: 'block' },
-                position: 'absolute',
+                display: { xs: "none", md: "block" },
+                position: "absolute",
                 right: { lg: 350, md: 150, xl: 920 },
                 top: 170,
                 width: 50,
-                height: 'auto',
+                height: "auto",
               }}
             />
             <Box
@@ -97,7 +89,12 @@ const HeroSection = () => {
                   font: "Be Vietnam Pro",
                   fontWeight: "600",
                   fontStyle: "SemiBold",
-                  fontSize: { xs: "15px", lg: "38px", sm: '25px', md: '38px' },
+                  fontSize: {
+                    xs: "15px",
+                    lg: "38px",
+                    sm: "25px",
+                    md: "38px",
+                  },
                 }}
               >
                 <span style={{ color: "#3D8F81" }}>Unlock </span>Your
@@ -120,20 +117,31 @@ const HeroSection = () => {
           <Box sx={{ pl: { xs: "0", md: "30px" } }}>
             <Box
               sx={{
-                width: { xs: "auto", lg: "1064px", md: 'auto' },
+                width: { xs: "auto", lg: "1064px", md: "auto" },
                 height: { xs: "auto", md: "230px" },
                 gap: { xs: "auto", md: "50px" },
                 display: "flex",
                 flexFlow: "column",
               }}
             >
-              <Box sx={{ width: { xs: "auto", lg: "1060px" }, height: { xs: "auto", md: "60px" }, alignItems: "center" }}>
+              <Box
+                sx={{
+                  width: { xs: "auto", lg: "1060px" },
+                  height: { xs: "auto", md: "60px" },
+                  alignItems: "center",
+                }}
+              >
                 <Typography
                   sx={{
                     font: "Be Vietnam Pro",
                     fontWeight: "450",
                     fontStyle: "Medium",
-                    fontSize: { xs: "12px", lg: "40px", sm: '25px', md: '40px' },
+                    fontSize: {
+                      xs: "12px",
+                      lg: "40px",
+                      sm: "25px",
+                      md: "40px",
+                    },
                     lineHeight: "150%",
                     textAlign: "center",
                     gap: "10px",
@@ -146,8 +154,8 @@ const HeroSection = () => {
                     src={flag}
                     alt="logo"
                     sx={{
-                      width: { xs: "16px", md: "38px", sm: '25px' },
-                      height: { xs: "16px", md: "38px", sm: '20px' },
+                      width: { xs: "16px", md: "38px", sm: "25px" },
+                      height: { xs: "16px", md: "38px", sm: "20px" },
                       borderRadius: { xs: "3px", md: "6px" },
                       gap: "50px",
                       pl: "10px",
@@ -155,8 +163,6 @@ const HeroSection = () => {
                   />
                 </Typography>
               </Box>
-
-
 
               <Box
                 sx={{
@@ -169,14 +175,21 @@ const HeroSection = () => {
                   justifyContent="center"
                   alignItems="center"
                   spacing={4}
-                  sx={{ mb: "50px", gap: { xs: "50px", md: "80px", sm: '50px' } }}
+                  sx={{
+                    mb: "50px",
+                    gap: { xs: "50px", md: "80px", sm: "50px" },
+                  }}
                 >
                   {/* 1st item */}
-                  <Grid item xs={12} md={6}>
+                  <Grid size={{ xs: 12, md: "auto", sm: "auto" }}>
                     <Box sx={{ textAlign: "center" }}>
                       <Typography
                         sx={{
-                          fontSize: { xs: "20px", md: "36px", sm: '25px' },
+                          fontSize: {
+                            xs: "20px",
+                            md: "36px",
+                            sm: "25px",
+                          },
                           fontWeight: 700,
                           color: "#0C7362",
                           mb: "8px",
@@ -186,7 +199,11 @@ const HeroSection = () => {
                       </Typography>
                       <Typography
                         sx={{
-                          fontSize: { xs: "12px", md: "16px", sm: '13px' },
+                          fontSize: {
+                            xs: "12px",
+                            md: "16px",
+                            sm: "13px",
+                          },
                           color: "#3D8F81",
                           fontWeight: 400,
                         }}
@@ -198,8 +215,7 @@ const HeroSection = () => {
 
                   {/* Divider */}
                   <Grid
-                    item
-                    sx={{ display: { xs: "none", md: "flex", sm: 'flex' } }}
+                    sx={{ display: { xs: "none", md: "flex", sm: "flex" } }}
                   >
                     <Box
                       sx={{
@@ -210,12 +226,15 @@ const HeroSection = () => {
                     />
                   </Grid>
 
-
-                  <Grid item xs={12} md="auto">
+                  <Grid size={{ xs: 12, md: "auto", sm: "auto" }}>
                     <Box sx={{ textAlign: "center" }}>
                       <Typography
                         sx={{
-                          fontSize: { xs: "20px", md: "36px", sm: '25px' },
+                          fontSize: {
+                            xs: "20px",
+                            md: "36px",
+                            sm: "25px",
+                          },
                           fontWeight: 700,
                           color: "#0C7362",
                           mb: "6px",
@@ -225,7 +244,11 @@ const HeroSection = () => {
                       </Typography>
                       <Typography
                         sx={{
-                          fontSize: { xs: "12px", md: "16px", sm: '13px' },
+                          fontSize: {
+                            xs: "12px",
+                            md: "16px",
+                            sm: "13px",
+                          },
                           color: "#3D8F81",
                           fontWeight: 400,
                         }}
@@ -237,8 +260,7 @@ const HeroSection = () => {
 
                   {/* Divider */}
                   <Grid
-                    item
-                    sx={{ display: { xs: "none", md: "flex", sm: 'flex' } }}
+                    sx={{ display: { xs: "none", md: "flex", sm: "flex" } }}
                   >
                     <Box
                       sx={{
@@ -250,11 +272,15 @@ const HeroSection = () => {
                   </Grid>
 
                   {/* 3rd item */}
-                  <Grid item xs={12} md="auto">
+                  <Grid size={{ xs: 12, md: "auto", sm: "auto" }}>
                     <Box sx={{ textAlign: "center" }}>
                       <Typography
                         sx={{
-                          fontSize: { xs: "20px", md: "36px", sm: '25px' },
+                          fontSize: {
+                            xs: "20px",
+                            md: "36px",
+                            sm: "25px",
+                          },
                           fontWeight: 700,
                           color: "#0C7362",
                           mb: "6px",
@@ -264,7 +290,11 @@ const HeroSection = () => {
                       </Typography>
                       <Typography
                         sx={{
-                          fontSize: { xs: "12px", md: "16px", sm: '13px' },
+                          fontSize: {
+                            xs: "12px",
+                            md: "16px",
+                            sm: "13px",
+                          },
                           color: "#3D8F81",
                           fontWeight: 400,
                         }}
@@ -275,11 +305,9 @@ const HeroSection = () => {
                   </Grid>
                 </Grid>
               </Box>
-
             </Box>
           </Box>
         </Container>
-
 
         <Box
           sx={{
@@ -291,8 +319,8 @@ const HeroSection = () => {
         >
           <Button
             sx={{
-              width: { xs: "150px", md: "220px", sm: '220px' },
-              height: { xs: "20px", md: "45px", sm: '45px' },
+              width: { xs: "150px", md: "220px", sm: "220px" },
+              height: { xs: "20px", md: "45px", sm: "45px" },
               pt: "12px",
               pr: { xs: "12px", md: "24px" },
               pb: "12px",
@@ -307,7 +335,7 @@ const HeroSection = () => {
                 font: "Be Vietnam Pro",
                 fontWeight: 600,
                 fontStyle: "normal",
-                fontSize: { xs: "10px", md: "14px", sm: '14px' },
+                fontSize: { xs: "10px", md: "14px", sm: "14px" },
                 lineHeight: "150%",
                 color: "#FFFFFF",
               }}
@@ -317,13 +345,25 @@ const HeroSection = () => {
           </Button>
         </Box>
 
-
         <Grid container justifyContent="center" sx={{ mt: "40px" }}>
-          <Grid item xs={12} md={12}>
-            <Box sx={{
-              borderRadius: '18px', width: { xs: "100%", lg: "100%", md: "100%", sm: '100%' },
-              height: { xs: "auto", lg: "100%", md: '100%', sm: '100%' },
-            }}>
+          <Grid size={{ xs: 12, lg: "auto", sm: 12, md: 12 }}>
+            <Box
+              sx={{
+                borderRadius: "18px",
+                width: {
+                  xs: "100%",
+                  lg: "100%",
+                  md: "100%",
+                  sm: "100%",
+                },
+                height: {
+                  xs: "auto",
+                  lg: "100%",
+                  md: "100%",
+                  sm: "100%",
+                },
+              }}
+            >
               <Container
                 component="video"
                 src={bmw}
@@ -331,19 +371,27 @@ const HeroSection = () => {
                 loop
                 controls
                 sx={{
-                  width: { xs: "100%", lg: "auto", md: "100%", sm: '100%' },
-                  height: { xs: "auto", lg: "100%", md: '100%', sm: '100%' },
+                  width: {
+                    xs: "100%",
+                    lg: "auto",
+                    md: "100%",
+                    sm: "100%",
+                  },
+                  height: {
+                    xs: "auto",
+                    lg: "100%",
+                    md: "100%",
+                    sm: "100%",
+                  },
                   objectFit: "fill",
-
-
                 }}
               />
             </Box>
           </Grid>
         </Grid>
       </Box>
-
     </>
   );
 };
-export default HeroSection;   
+
+export default HeroSection;

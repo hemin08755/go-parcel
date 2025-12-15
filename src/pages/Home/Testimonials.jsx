@@ -23,7 +23,7 @@ export default function Testimonials() {
         backgroundColor: "#FFFFFF",
       }}
     >
-    
+
       <Container maxWidth="lg">
         <Grid
           container
@@ -31,8 +31,8 @@ export default function Testimonials() {
           alignItems="center"
           spacing={2}
         >
-       
-          <Grid item xs={12} md={8}>
+
+          <Grid size={{ xs: 12, md: 8 }}>
             <Typography
               sx={{
                 fontFamily: "Be Vietnam Pro, sans-serif",
@@ -64,11 +64,12 @@ export default function Testimonials() {
             </Typography>
           </Grid>
 
-         
+
           <Grid
-            item
-            xs={12}
-            md={4}
+            size={{
+              xs: 12,
+              md: 4
+            }}
             sx={{ textAlign: { xs: "left", md: "right" }, mt: { xs: 2, md: 0 } }}
           >
             <Box
@@ -111,7 +112,7 @@ export default function Testimonials() {
         </Grid>
       </Container>
 
-     
+
       <Box
         sx={{
           pt: { xs: "40px", md: "60px" },
@@ -127,7 +128,7 @@ export default function Testimonials() {
             maxWidth: "1280px",
             overflowX: "auto",
             px: { xs: 2, md: 4 },
-            scrollbarWidth: "none", 
+            scrollbarWidth: "none",
             "&::-webkit-scrollbar": {
               display: "none",
             },
@@ -136,14 +137,14 @@ export default function Testimonials() {
           <Box
             sx={{
               display: "flex",
-              gap: {xs:3,sm:9},
+              gap: { xs: 3, sm: 9 },
             }}
           >
-          
+
             <Box sx={{ flex: "0 0 auto", maxWidth: 350 }}>
               <Card
                 sx={{
-                  width: {md:"100%",xs:'240px',sm:'100%'},
+                  width: { md: "100%", xs: '240px', sm: '100%' },
                   minHeight: "200px",
                   borderRadius: "10px",
                   backgroundColor: "#E7F1EF",
@@ -187,10 +188,10 @@ export default function Testimonials() {
               </Card>
             </Box>
 
-             <Box sx={{ flex: "0 0 auto", maxWidth: 350 }}>
+            <Box sx={{ flex: "0 0 auto", maxWidth: 350 }}>
               <Card
                 sx={{
-                 width: {md:"100%",xs:'240px',sm:'100%'},
+                  width: { md: "100%", xs: '240px', sm: '100%' },
                   minHeight: "200px",
                   borderRadius: "10px",
                   backgroundColor: "#E7F1EF",
@@ -234,11 +235,11 @@ export default function Testimonials() {
               </Card>
             </Box>
 
-          
+
             <Box sx={{ flex: "0 0 auto", maxWidth: 350 }}>
               <Card
                 sx={{
-                 width: {md:"100%",xs:'240px',sm:'100%'},
+                  width: { md: "100%", xs: '240px', sm: '100%' },
                   minHeight: "200px",
                   borderRadius: "10px",
                   backgroundColor: "#E7F1EF",
@@ -281,11 +282,11 @@ export default function Testimonials() {
               </Card>
             </Box>
 
-           
+
             <Box sx={{ flex: "0 0 auto", maxWidth: 350 }}>
               <Card
                 sx={{
-                  width: {md:"100%",xs:'240px',sm:'100%'},
+                  width: { md: "100%", xs: '240px', sm: '100%' },
                   minHeight: "200px",
                   borderRadius: "10px",
                   backgroundColor: "#E7F1EF",

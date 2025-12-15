@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import * as Yup from "yup";
+
 import Avatar from "@mui/material/Avatar";
 import Stack from "@mui/material/Stack";
 import Box from "@mui/material/Box";
@@ -21,19 +22,11 @@ import DialogTitle from "@mui/material/DialogTitle";
 import CloseIcon from "@mui/icons-material/Close";
 import IconButtonMui from "@mui/material/IconButton";
 import Link from "@mui/material/Link";
-import Login from "../pages/Login.jsx";
 
 
-// adjust image path if necessary
 import profileImg from "../assets/logo/logo5.png";
 
 export default function RegisterFormDialog({ open, onClose, onLoginClick }) {
-
-
-
-
-
-
   const [values, setValues] = useState({
     firstName: "",
     lastName: "",
@@ -62,21 +55,24 @@ export default function RegisterFormDialog({ open, onClose, onLoginClick }) {
       .required("Confirm password is required"),
   });
 
-  // add this right after validationSchema
-  const initialValues = { firstName: "", lastName: "", password: "", confirmPassword: "" };
-
+  const initialValues = {
+    firstName: "",
+    lastName: "",
+    password: "",
+    confirmPassword: "",
+  };
 
   // Reset form when dialog closes
   useEffect(() => {
     if (!open) {
-      setValues(initialValues ?? { firstName: "", lastName: "", password: "", confirmPassword: "" });
+
       setErrors({});
       setShowPassword(false);
       setShowConfirmPassword(false);
       setLoading(false);
       setResponseMsg("");
     }
-  }, [open, initialValues]);
+  }, [open]);
 
   const handleChange = async (e) => {
     const { name, value } = e.target;
@@ -97,8 +93,8 @@ export default function RegisterFormDialog({ open, onClose, onLoginClick }) {
       setErrors({});
       setLoading(true);
 
-      // reset form
-      setValues(initialValues ?? { firstName: "", lastName: "", password: "", confirmPassword: "" });
+      // reset form values before submit (optional)
+      setValues(initialValues);
 
       // Replace with your real API endpoint
       const response = await axios.post(
@@ -109,12 +105,7 @@ export default function RegisterFormDialog({ open, onClose, onLoginClick }) {
       setResponseMsg("Data submitted successfully ✅");
       console.log("Server Response:", response.data);
 
-      setValues({
-        firstName: "",
-        lastName: "",
-        password: "",
-        confirmPassword: "",
-      });
+      setValues(initialValues);
 
       setTimeout(() => {
         setLoading(false);
@@ -154,8 +145,9 @@ export default function RegisterFormDialog({ open, onClose, onLoginClick }) {
         },
       }}
     >
+      {/* Fixed: no nested heading elements */}
       <DialogTitle sx={{ m: 0, p: 2 }}>
-        <Typography variant="h6">Create account</Typography>
+        Create account
         <IconButtonMui
           aria-label="close"
           onClick={onClose}
@@ -182,7 +174,11 @@ export default function RegisterFormDialog({ open, onClose, onLoginClick }) {
           }}
         >
           <Stack spacing={1} alignItems="center" sx={{ mb: 0 }}>
-            <Avatar alt="Profile" src={profileImg} sx={{ width: 120, height: 120 }} />
+            <Avatar
+              alt="Profile"
+              src={profileImg}
+              sx={{ width: 120, height: 120 }}
+            />
           </Stack>
 
           <TextField
@@ -207,7 +203,12 @@ export default function RegisterFormDialog({ open, onClose, onLoginClick }) {
             helperText={errors.lastName || ""}
           />
 
-          <FormControl variant="outlined" fullWidth margin="normal" error={Boolean(errors.password)}>
+          <FormControl
+            variant="outlined"
+            fullWidth
+            margin="normal"
+            error={Boolean(errors.password)}
+          >
             <InputLabel htmlFor="password-outlined">Password</InputLabel>
             <OutlinedInput
               id="password-outlined"
@@ -228,11 +229,20 @@ export default function RegisterFormDialog({ open, onClose, onLoginClick }) {
                 </InputAdornment>
               }
             />
-            {errors.password && <FormHelperText>{errors.password}</FormHelperText>}
+            {errors.password && (
+              <FormHelperText>{errors.password}</FormHelperText>
+            )}
           </FormControl>
 
-          <FormControl variant="outlined" fullWidth margin="normal" error={Boolean(errors.confirmPassword)}>
-            <InputLabel htmlFor="confirm-password-outlined">Confirm Password</InputLabel>
+          <FormControl
+            variant="outlined"
+            fullWidth
+            margin="normal"
+            error={Boolean(errors.confirmPassword)}
+          >
+            <InputLabel htmlFor="confirm-password-outlined">
+              Confirm Password
+            </InputLabel>
             <OutlinedInput
               id="confirm-password-outlined"
               name="confirmPassword"
@@ -243,7 +253,9 @@ export default function RegisterFormDialog({ open, onClose, onLoginClick }) {
               endAdornment={
                 <InputAdornment position="end">
                   <IconButton
-                    aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showConfirmPassword ? "Hide password" : "Show password"
+                    }
                     onClick={() => setShowConfirmPassword((s) => !s)}
                     edge="end"
                   >
@@ -252,11 +264,20 @@ export default function RegisterFormDialog({ open, onClose, onLoginClick }) {
                 </InputAdornment>
               }
             />
-            {errors.confirmPassword && <FormHelperText>{errors.confirmPassword}</FormHelperText>}
+            {errors.confirmPassword && (
+              <FormHelperText>{errors.confirmPassword}</FormHelperText>
+            )}
           </FormControl>
 
           {responseMsg && (
-            <Typography variant="body2" sx={{ color: responseMsg.includes("success") ? "green" : "error.main" }}>
+            <Typography
+              variant="body2"
+              sx={{
+                color: responseMsg.includes("success")
+                  ? "green"
+                  : "error.main",
+              }}
+            >
               {responseMsg}
             </Typography>
           )}
@@ -279,23 +300,21 @@ export default function RegisterFormDialog({ open, onClose, onLoginClick }) {
           <Typography variant="body2" align="center" sx={{ mt: 2, mb: 1 }}>
             Already have an account?{" "}
             <Link
-              onClick={onLoginClick}      // <-- was openLogin
+              onClick={onLoginClick}
               variant="body2"
               underline="hover"
               sx={{
                 color: "#3D8F81",
                 fontWeight: 600,
                 cursor: "pointer",
-                "&:hover": { color: "#36746b" }
+                "&:hover": { color: "#36746b" },
               }}
             >
               Login
             </Link>
           </Typography>
-
         </Box>
       </DialogContent>
-
     </Dialog>
   );
 }

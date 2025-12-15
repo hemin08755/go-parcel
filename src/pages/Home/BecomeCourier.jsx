@@ -1,6 +1,7 @@
 import React from "react";
-import { Box, Button, Container, Typography, Grid } from "@mui/material";
-import bg from "../../assets/images/bg.png";
+import { Box, Button, Container, Typography } from "@mui/material";
+import Grid from "@mui/material/Grid";
+
 import courier from "../../assets/logo/logo2.png";
 import abstract from "../../assets/logo/Abstract.png";
 
@@ -8,7 +9,7 @@ export default function BecomeCourier() {
   return (
     <>
       {/* This Grid item will sit inside a parent Grid container */}
-      <Grid item xs={12} md={6}>
+      <Grid size={{ xs: 12, md: 6 }}>
         <Box
           sx={{
             position: "relative",
@@ -20,7 +21,6 @@ export default function BecomeCourier() {
             justifyContent: "center",
             overflow: "hidden",
             pt: { xs: "20px", md: "0" },
-            
           }}
         >
           {/* Abstract background image */}
@@ -33,7 +33,7 @@ export default function BecomeCourier() {
               left: "55%",
               top: "65%",
               transform: "translate(-50%, -50%)",
-              width: { xs: "150px", md: "380px",sm:'200px' },
+              width: { xs: "150px", md: "380px", sm: "200px" },
               opacity: 0.9,
               zIndex: 0,
             }}
@@ -46,9 +46,15 @@ export default function BecomeCourier() {
             alt="courier on scooter"
             sx={{
               position: "absolute",
-              right: { xs: "0", lg: "40px" ,xl:"600px",sm:'10px',md:'-5px' },
+              right: {
+                xs: "0",
+                lg: "40px",
+                xl: "600px",
+                sm: "10px",
+                md: "-5px",
+              },
               bottom: "0",
-              width: { xs: "90px", lg: "360px",sm:'150px',md:'300px' },
+              width: { xs: "90px", lg: "360px", sm: "150px", md: "300px" },
               height: "auto",
               zIndex: 1,
             }}
@@ -61,20 +67,20 @@ export default function BecomeCourier() {
               zIndex: 5,
               color: "#FFFFFF",
               px: { xs: 2, md: 3 },
-              display:'flex',
-              flexFlow:'column'
+              display: "flex",
+              flexFlow: "column",
             }}
           >
             {/* Proper Grid for text + button */}
             <Grid container spacing={2}>
               {/* Heading */}
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography
                   sx={{
                     textAlign: "left",
                     fontFamily: '"Be Vietnam Pro", sans-serif',
                     fontWeight: 600,
-                    fontSize: { xs: "16px", md: "48px",sm:"25px" },
+                    fontSize: { xs: "16px", md: "48px", sm: "25px" },
                     lineHeight: "120%",
                   }}
                 >
@@ -83,16 +89,21 @@ export default function BecomeCourier() {
               </Grid>
 
               {/* Paragraph */}
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography
                   sx={{
                     textAlign: "left",
                     fontFamily: '"Be Vietnam Pro", sans-serif',
                     fontWeight: 400,
-                    fontSize: { xs: "10px", md: "18px",sm:'13px' ,lg:'18px'},
+                    fontSize: {
+                      xs: "10px",
+                      md: "18px",
+                      sm: "13px",
+                      lg: "18px",
+                    },
                     lineHeight: "150%",
                     color: "#F7F7F7",
-                    maxWidth: {sm:"660px",md:"800px",lg:"950px"},
+                    maxWidth: { sm: "660px", md: "800px", lg: "950px" },
                   }}
                 >
                   We are continually expanding and looking to partner with
@@ -103,7 +114,7 @@ export default function BecomeCourier() {
               </Grid>
 
               {/* Button */}
-              <Grid item xs={12} sm="auto">
+              <Grid size={{ xs: 12 }}>
                 <Button
                   sx={{
                     display: "flex",
